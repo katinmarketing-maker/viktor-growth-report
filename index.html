@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viktor growth report</title>
+<meta name="claude:search" content="A growth report dashboard for Viktor, the AI employee in Slack and Teams, in purple and silver: KPI cards, what makes Viktor stand out and a side-by-side table of ten rivals, a LinkedIn content strategy with pillars and a people-led stage ladder, an ARR line chart, LinkedIn post bars, a nine-company comparison table, the growth engine step by step, the seven channels, and Maja Voje's book next to head of growth Matt Swulinski's practice.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#EEE9FB,#0D0B14);--card:light-dark(#FFFFFF,#1A1A1D);--panel:light-dark(#F5F5F6,#232327);
+--ink:light-dark(#141416,#F2F0ED);--mute:light-dark(#77767A,#A3A1A6);--line:light-dark(#ECECEE,#2D2D32);
+--red:#150079;--red2:#6E47FF;--rose:light-dark(#F1EDFF,#231A45);--chrome:#B5B9BF;--chrome2:light-dark(#DADCDF,#43464C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(50% 40% at 0% 100%,light-dark(#FBE1D6,transparent),transparent),radial-gradient(60% 50% at 100% 100%,light-dark(#D7CCFF,transparent),transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p{margin:0}
+.scroll{overflow-x:auto}
+.app{max-width:1280px;margin:clamp(0px,3vw,32px) auto;background:light-dark(#F4F4F5,#141416);border-radius:clamp(0px,2vw,24px);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.12)}
+
+/* header */
+.hero{position:relative;color:#fff;padding:clamp(20px,3vw,30px) clamp(16px,3vw,30px) 0;min-height:240px;display:grid;align-content:space-between;gap:32px;overflow:hidden;
+background:
+ radial-gradient(70% 80% at 80% 0%,rgba(158,132,255,.55),transparent 65%),
+ radial-gradient(45% 60% at 8% 0%,rgba(218,220,223,.22),transparent 60%),
+ linear-gradient(180deg,#6E47FF 0%,#4A26E8 38%,#2A10B0 72%,#1A0790 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#B5B9BF,#F4F5F7,#B5B9BF)}
+.hero>*{position:relative}
+.head{display:grid;gap:24px}
+.lead{display:grid;gap:18px;justify-items:start}
+.badge{justify-self:end;display:flex;align-items:center;gap:12px;background:#fff;color:#150079;border-radius:99px;padding:7px 20px 7px 12px;font-size:clamp(14px,1.4vw,17px);font-weight:600;box-shadow:0 6px 18px rgba(13,6,30,.25)}
+.badge img{height:34px;width:auto;display:block}
+.hero h1{font-weight:700;font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.035em;margin-top:6px}
+.hero h1 em{font-style:italic;color:#DADCDF;font-weight:600}
+.lede{font-size:clamp(16px,1.7vw,20px);line-height:1.4;max-width:560px;color:#EEEAFF}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:#fff;color:#150079;border-radius:99px;padding:11px 20px;font-size:clamp(14px,1.4vw,17px);display:flex;gap:10px;align-items:center;min-height:22px}
+.chip b{font-weight:700}
+.chip.hi{background:linear-gradient(135deg,#F4F5F7,#B5B9BF)}
+@media(max-width:600px){}
+.nav{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;padding:14px 22px;font-size:clamp(14px,1.4vw,17px);color:#fff;background:rgba(255,255,255,.14);border-radius:22px 22px 0 0;min-height:20px}
+.tabs button[aria-selected=true]{background:light-dark(#F4F4F5,#141416);color:var(--ink);font-weight:600}
+.tabs button:focus-visible,.ctl button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.pick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute)}.pick button{all:unset;cursor:pointer;padding:6px 12px;min-height:20px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--ink)}.pick button[aria-pressed=true]{background:var(--red2);border-color:var(--red2);color:#fff}.pick button:focus-visible{outline:2px solid var(--red2)}
+.ctl{display:flex;gap:8px;padding-bottom:14px;flex-wrap:wrap}
+.ctl button{all:unset;cursor:pointer;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.16);font-size:14px;min-height:20px}
+.ctl button[aria-pressed=true]{background:#fff;color:#141416;font-weight:500}
+
+main{padding:clamp(14px,2vw,22px);display:grid;gap:18px}
+.view{display:none;gap:18px}.view.on{display:grid}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border-radius:20px;padding:20px 22px;display:grid;gap:14px;align-content:start}
+.kh{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.kh span:first-child{display:flex;gap:8px;align-items:center}
+.kh .dot{width:18px;height:18px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
+.kh .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--red2)}
+.kh b{color:var(--ink);font-weight:600}
+.big{display:flex;align-items:center;gap:10px;font-size:clamp(34px,4vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.tag{font-size:12px;font-weight:500;letter-spacing:0;background:var(--panel);border-radius:99px;padding:3px 9px;color:var(--ink)}
+.tag.up{background:var(--rose);color:var(--red2)}
+.sub{font-size:13px;color:var(--mute)}.sub b{color:var(--ink);font-weight:600}
+.trio{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.trio div{font-size:12px;color:var(--mute)}.trio b{display:block;font-size:17px;color:var(--ink);font-weight:600}
+/* segmented bar */
+.segbar{position:relative;padding-bottom:52px}
+.track{height:34px;border-radius:6px;display:flex;overflow:hidden;background:repeating-linear-gradient(135deg,var(--panel) 0 6px,var(--line) 6px 8px)}
+.track i{display:block;height:100%}
+.ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);margin-top:6px;border-top:1px solid var(--line);padding-top:4px}
+.bubble{position:absolute;top:66px;transform:translateX(-50%);background:var(--card);border-radius:99px;padding:5px 6px 5px 12px;box-shadow:0 6px 18px rgba(0,0,0,.14);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.bubble::before{content:"";position:absolute;left:50%;top:-32px;height:32px;border-left:1.5px solid var(--red2)}
+/* charts */
+svg.ln{width:100%;height:170px;display:block;overflow:visible}
+.vbars{display:flex;align-items:flex-end;gap:5px;height:90px}
+.vbars i{flex:1;border-radius:4px 4px 2px 2px}
+.inset{background:var(--panel);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.inset .trio b{font-size:15px}
+.inset a{color:var(--red2);font-size:13px}
+.split{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:end}
+/* lower */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.w4{grid-column:span 4}.w5{grid-column:span 5}.w6{grid-column:span 6}.w7{grid-column:span 7}.w8{grid-column:span 8}.w12{grid-column:span 12}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ch h3{font-size:19px;font-weight:500}
+.btns{display:flex;gap:8px}
+.btns button{all:unset;cursor:pointer;font-size:13px;padding:8px 14px;border-radius:99px;border:1px solid var(--line)}
+.btns button.dk{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btns button:focus-visible{outline:2px solid var(--red2)}
+.hb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;font-size:14px}
+.hb .t{height:12px;background:var(--panel);border-radius:4px;overflow:hidden}.hb .t i{display:block;height:100%;border-radius:4px}
+.hb b{font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:8px;height:180px;border-bottom:1px solid var(--line);position:relative}
+.cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--mute)}
+.cols div i{width:100%;border-radius:5px 5px 0 0}
+.med{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mute);margin:0}
+.med span{position:absolute;right:0;top:-18px;font-size:11px;color:var(--mute)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mk div{background:var(--panel);border-radius:14px;padding:14px 16px}
+.mk b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}.mk span{font-size:12px;color:var(--mute)}
+.donut{display:flex;gap:18px;align-items:center}
+.donut svg{width:120px;height:120px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--panel);text-align:left;font-size:12px;font-weight:500;color:var(--mute);padding:11px 12px}
+thead th:first-child{border-radius:10px 0 0 10px}thead th:last-child{border-radius:0 10px 10px 0}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+tr.me td{font-weight:600}
+.st{display:inline-flex;gap:6px;align-items:center;font-size:13px}.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--chrome)}
+.st.g::before{background:var(--red2)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--rose);color:var(--red2)}
+.pill.hi{background:var(--red);color:#fff}
+.tl{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.tl .ph{flex:var(--n) 0 0;min-width:calc(var(--n) * 104px);display:grid;grid-template-rows:auto auto;align-content:start;gap:14px;scroll-snap-align:start}
+.tl .ph>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red2);font-weight:600}
+.tl .tst{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:2px solid var(--line);position:relative}
+.tl .tst>div{padding:16px 10px 4px 0;display:grid;gap:4px;align-content:start;position:relative}
+.tl .tst>div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 3px var(--rose)}
+.tl .tst span{font-size:12px;color:var(--mute)}.tl .tst b{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.tl .tst p{font-size:12px;color:var(--mute);line-height:1.4}
+.tl .tst>div.top{background:var(--red);border-radius:14px;padding:16px 12px 12px}.tl .tst>div.top::before{left:12px}.tl .tst>div.top span,.tl .tst>div.top p{color:#C9BEFF}.tl .tst>div.top b{color:#fff}
+#auditf{display:block;width:100%;max-width:860px;margin:0 auto;border:0;height:80vh;background:transparent}
+.srcs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.srcs div{background:var(--card);border-radius:18px;padding:18px 20px;display:grid;gap:4px}
+.srcs b{font-size:15px}.srcs p{color:var(--mute);font-size:14px}
+.foot{font-size:12px;color:var(--mute);text-align:center;padding:4px 0 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:1000px){.w6{grid-column:span 12}.head{grid-template-columns:minmax(0,1fr)}.w4,.w5,.w7,.w8{grid-column:span 12}}
+@media(max-width:600px){.badge{justify-self:start}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:400;white-space:normal}.stack td:empty{display:none}.cols div span{display:none}.icons span:not(.k){display:none}.mk{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;counter-reset:s}
+.flow>div{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:6px;align-content:start;position:relative}
+.flow>div::before{counter-increment:s;content:counter(s);position:absolute;top:12px;right:14px;font-size:28px;color:var(--chrome)}
+.flow h4{font-size:15px;font-weight:600;padding-right:24px}.flow b{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.flow p{font-size:13px;color:var(--mute)}.flow .q{color:var(--red2);font-size:12px}
+.flow .gap{border-top:1px dashed var(--chrome);padding-top:6px;font-size:12px;color:var(--mute)}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.chan div{border-radius:14px;padding:14px;display:grid;gap:4px;font-size:13px;color:var(--mute);border:1.5px solid var(--line)}
+.chan b{font-size:15px;color:var(--ink)}
+.chan .s1{background:var(--red2);border-color:var(--red2);color:#E9E4FF}.chan .s1 b{color:#fff}
+.chan .s2{border:1.5px dashed var(--red2);background:var(--rose)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.who div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border-radius:16px;padding:14px 16px}
+.who i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;color:#fff;background:var(--red2)}
+.who i.s{background:linear-gradient(135deg,#DADCDF,#8F949B);color:#150079}
+.who b{display:block;font-size:15px}.who p{font-size:13px;color:var(--mute)}
+.loopnote{font-size:14px;line-height:1.6}.loopnote b{font-weight:600}
+#flow{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){#flow{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;height:340px;border-radius:16px;background:linear-gradient(var(--line),var(--line)) 50% 0/1.5px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1.5px no-repeat,var(--panel);margin:4px 0 22px}
+.map::before{content:"the corner Viktor claims";position:absolute;right:0;top:0;width:50%;height:50%;border-radius:0 16px 0 0;background:var(--rose);font-size:11px;color:var(--red2);padding:8px 12px;text-align:right;box-sizing:border-box}
+.map .ax{position:absolute;font-size:11px;color:var(--mute)}
+.map b{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:500;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap;z-index:1}
+.map b.me{background:var(--red2);color:#fff;border-color:var(--red2);font-size:14px;padding:6px 14px}
+.thr{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--panel);color:var(--mute)}.thr.h{background:var(--red);color:#fff}.thr.s{background:var(--red2);color:#fff}.thr.x{background:transparent;color:var(--ink);outline:1.5px dashed var(--red2)}.thr.m{background:var(--rose);color:var(--red2)}
+@media(max-width:600px){.map b{font-size:10px;padding:2px 6px}.map b.me{font-size:12px}}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+.ladder div{background:var(--panel);border-radius:14px;padding:14px;display:grid;gap:4px;align-content:start;border:1.5px solid transparent}
+.ladder div:nth-child(1){min-height:120px}.ladder div:nth-child(2){min-height:145px}.ladder div:nth-child(3){min-height:170px}.ladder div:nth-child(4){min-height:195px}.ladder div:nth-child(5){min-height:220px}
+.ladder span{font-size:12px;color:var(--mute)}.ladder b{font-size:16px}.ladder p{font-size:13px;color:var(--mute)}
+.ladder em{font-style:normal;font-size:12px;font-weight:600;color:var(--red2);margin-top:4px}
+.ladder .now{background:var(--red2);color:#fff}.ladder .now p,.ladder .now span,.ladder .now em{color:#E9E4FF}
+.ladder .next{border:1.5px dashed var(--red2);background:var(--rose)}
+.ladder .paid{border:1.5px solid var(--chrome)}
+@media(max-width:700px){.ladder{grid-template-columns:minmax(0,1fr)}.ladder div{min-height:0!important}}
+td small{display:block;color:var(--mute);font-size:12px}
+
+.say{background:var(--card);border-radius:20px;padding:20px 26px;display:grid;gap:6px;border-left:6px solid var(--red2)}
+.say small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red2);font-weight:600}
+.say p{font-size:clamp(20px,2.4vw,27px);line-height:1.25;letter-spacing:-.02em;font-weight:500;max-width:900px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;background:var(--card);padding:6px;border-radius:99px;justify-self:start}
+.seg button{all:unset;cursor:pointer;padding:10px 18px;border-radius:99px;font-size:15px;min-height:20px}
+.seg button[aria-selected=true]{background:var(--red2);color:#fff;font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--red2)}
+@media(max-width:600px){.seg{border-radius:18px}}
+.sp{display:none;gap:18px}.sp.on{display:grid}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.eq span{background:var(--panel);border-radius:14px;padding:12px 16px;display:grid;gap:2px}
+.eq span b{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.1}.eq span small{font-size:13px;color:var(--mute)}
+.eq i{font-style:normal;font-size:26px;color:var(--mute);width:22px;text-align:center}
+.eq span.r{background:var(--red2);color:#fff}.eq span.r small{color:#E9E4FF}
+details.how{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+details.how summary{cursor:pointer;color:var(--red2);font-weight:500;width:max-content;max-width:100%}
+details.how p{margin-top:6px;line-height:1.55;max-width:860px}
+.short{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.short article{background:var(--card);border-radius:20px;padding:20px 22px;display:grid;gap:8px;align-content:start}
+.short small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red2);font-weight:600}
+.short h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.short p{font-size:14px;color:var(--mute);line-height:1.5}.short p b{color:var(--ink);font-weight:600}
+.short a{color:var(--red2);font-size:14px;font-weight:500;margin-top:4px}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:600px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+.mk.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.mk.tiles div{background:var(--card)}
+.card .mk.tiles div{background:var(--panel)}
+.steps{display:grid;gap:10px;counter-reset:st}
+.steps div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.steps div::before{counter-increment:st;content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--red2);font-weight:600;display:grid;place-items:center;font-size:14px}
+.steps div>span{color:var(--ink)}.steps.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px 24px}.steps.two>div{display:grid}.steps b{display:block;font-size:15px;font-weight:600}.steps span{font-size:13px;color:var(--mute)}
+ul.ticks2{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.ticks2 li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:14px}
+ul.ticks2 li::before{content:"?";width:18px;height:18px;border-radius:50%;outline:1.5px dashed var(--red2);color:var(--red2);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+td .why{display:block;color:var(--mute);font-size:13px;margin-top:3px;font-weight:400}
+td b.a{font-weight:600}
+.srcbox summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}.srcbox summary h3{font-size:19px;font-weight:500}.srcbox summary::after{content:'Show';font-size:13px;color:var(--red2)}.srcbox[open] summary::after{content:'Hide'}.srcbox .srcs div{background:var(--panel)}
+.eng{position:relative;margin-top:6px;height:700px}
+.engin{position:relative;width:1040px;height:700px;transform-origin:0 0}
+.engin>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.eng .ring{fill:none;stroke:#ECE6FF;stroke-width:4;stroke-dasharray:1 12;stroke-linecap:round}
+.eng .bs{fill:none;stroke:#E2D9FF;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.eng .bs.out{stroke:#EEE9FF}
+.eng .fl{fill:none;stroke:var(--red2);stroke-width:5;stroke-dasharray:0 15;stroke-linecap:round;animation:flw 1s linear infinite}
+.eng .fl.out{stroke:#A792FF}
+@keyframes flw{to{stroke-dashoffset:-15}}
+@media(prefers-reduced-motion:reduce){.eng .fl{animation:none}}
+.eng .en,.eng .core{position:absolute;transform:translate(-50%,-50%);z-index:1}
+.en{width:210px;padding:11px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(21,0,121,.06)}
+.en small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--red2);margin-bottom:3px}
+.en.back small{color:#8A7BC8}.en.back{background:#FAF8FF}
+.en b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}.en span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.en em{display:block;margin-top:5px;font-style:normal;font-size:12px;font-weight:600;color:var(--red2)}
+.en[data-sub]{cursor:pointer}.en[data-sub]:hover{outline:2px solid var(--red2)}
+.core{width:270px;background:var(--red);color:#fff;border-radius:50%;aspect-ratio:1;padding:30px 24px;display:grid;align-content:center;gap:2px;box-shadow:0 0 0 10px rgba(110,71,255,.12),0 14px 34px rgba(21,0,121,.22);text-align:center}
+.core h4{margin:0 0 4px;font-size:19px;font-weight:700;color:#fff}
+.core .cs{font-size:12.5px;color:#D9D0FF;padding:4px 0;border-top:1px solid rgba(255,255,255,.14)}.core .cs b{color:#fff;font-weight:700;font-size:14px}
+.eloop{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}.eloop b{color:var(--ink);font-weight:600}
+.elane{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,2fr);gap:14px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--red2);background:#FAF8FF}
+.elane b{font-size:15px;font-weight:600;color:var(--ink)}.elane span{font-size:13px;color:var(--mute)}.elane i{font-style:normal;color:var(--red2);font-weight:700}
+@media(max-width:760px){.eng{height:auto!important}.engin{width:auto;height:auto;transform:none!important;display:grid;gap:10px}.engin>svg{display:none}.eng .en,.eng .core{position:static;transform:none;width:auto!important}
+.core{border-radius:22px;aspect-ratio:auto;padding:18px;box-shadow:none}.eloop{position:static;transform:none;white-space:normal;text-align:center}
+.eng .core,.eng #eb2{position:relative;margin-top:40px}.eng .core::before,.eng #eb2::before{content:"↓";position:absolute;left:50%;top:-36px;width:30px;height:30px;margin-left:-15px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;background:#EEE9FF;color:var(--red2)}
+.eng #eb2::before{color:#8A70FF}.elane{grid-template-columns:minmax(0,1fr)}.elane i{display:none}}
+.parts{display:grid;gap:10px}
+.parts div{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--panel)}
+.parts div[data-sub]{cursor:pointer}.parts div[data-sub]:hover{outline:2px solid var(--red2)}
+.parts i{width:16px;height:16px;border-radius:5px;margin-top:2px}
+.parts b{font-size:15px;font-weight:600;display:block;color:var(--ink)}.parts span span{font-size:13px;color:var(--mute)}
+.next{background:linear-gradient(135deg,#6E47FF,#2A10B0);color:#fff;border-radius:20px;padding:24px 26px;display:grid;gap:12px}
+.next small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#DADCDF}
+.next h3{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em}
+.next>p{font-size:15px;color:#E9E4FF;max-width:860px;line-height:1.5}.next p.bk{font-size:13px;color:#C9BEFF;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.steps.nx{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.steps.nx>div{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}.steps.nx>div::before{background:#fff;color:#2A10B0}
+.steps.nx div>span{color:#fff}.steps.nx b{color:#fff}.steps.nx span span{color:#E9E4FF}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.ins div{background:var(--panel);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start;border-left:4px solid var(--red2)}
+.ins b{font-size:22px;font-weight:600;letter-spacing:-.02em}.ins strong{font-size:15px;font-weight:600}.ins span{font-size:13px;color:var(--mute)}
+.flow.arrows{gap:26px}.flow.arrows>div:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--red2);font-weight:700}
+@media(max-width:700px){.flow.arrows>div:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-24px;transform:none}}
+.chan div[data-go]{cursor:pointer}.chan div[data-go]:hover{outline:2px solid var(--red)}
+
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <p class="badge"><img src="data:image/png;base64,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" alt="Kat Studio">Growth audit · 18 December 2026</p>
+  <div class="head">
+    <div class="lead">
+            <h1>Growth report: <em>Viktor</em></h1>
+      <p class="lede">Viktor is the AI employee that works inside Slack and Teams. Ten months after launch it is valued at $2B, with a $50M revenue run rate. Here is how its growth engine works today, in its head of growth's words and in the numbers.</p>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-v="overview">Overview</button>
+      <button role="tab" aria-selected="false" data-v="engine">Growth engine</button>
+      <button role="tab" aria-selected="false" data-v="market">Market and competitors</button>
+      <button role="tab" aria-selected="false" data-v="sources">Sources</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="view on" id="v-overview"><div class="short" id="short"></div><div class="grid">
+<article class="card w6">
+<div class="kh"><span><span class="dot"></span>Revenue run rate</span><span>in seven months <b>50x</b></span></div>
+<div class="big">$50M <span class="tag up">↑ from $1M</span></div>
+<p class="sub">Reached in September 2026, seven months after launch. Viktor, Series B release</p>
+<svg aria-label="Revenue run rate from $1M in February 2026 to $50M in September 2026" class="ln" id="val" role="img"></svg>
+<details class="how"><summary>Why the dot at $57M?</summary><p>Matt Swulinski, Viktor's head of growth, put revenue at about $57M on a podcast in the autumn. The $50M is Viktor's own September figure, given with the Series B. We chart Viktor's figure and show his as a dot. The podcast date is not stated.</p></details>
+</article>
+<div class="w6 kgrid" id="kpis"></div>
+</div><article class="card">
+<div class="ch"><h3>The road to $2B</h3></div>
+<div class="tl" id="tl"></div>
+</article><article class="card">
+<div class="ch"><h3>What customers get</h3><span class="sub">viktor.com/customers and the Series B release, read December 2026</span></div>
+<div class="mk tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">
+<div><b>$440K</b><span>of planned hires Hampton did not need to make</span></div>
+<div><b>Under 1 hour</b><span>for competitor research at True Classic. It used to take five days</span></div>
+<div><b>62 workflows</b><span>built by Element Turf's 25 people in two weeks</span></div>
+<div><b>726 tasks</b><span>scheduled by O8 in two weeks</span></div>
+<div><b>$6,864</b><span>collected by Top Of The Line Detailing in 22 days</span></div>
+<div><b>115 people</b><span>at ION, a US agency rebuilding its teams around Viktor</span></div>
+</div>
+</article></section>
+<section class="view" id="v-engine"><div aria-label="Growth engine" class="seg" role="tablist"><button aria-selected="true" data-s="run" role="tab">How it grows</button><button aria-selected="false" data-s="paid" role="tab">Paid ads</button><button aria-selected="false" data-s="content" role="tab">Content</button><button aria-selected="false" data-s="partners" role="tab">Creators and partners</button><button aria-selected="false" data-s="events" role="tab">Events and community</button></div><div class="sp on" id="s-run"><article class="card"><div class="ch"><h3>Viktor's growth engine</h3><span class="sub">The product in the middle. Ways in feed it, and what comes back feeds the ways in</span></div>
+<div class="eng" id="eng" role="img" aria-label="Viktor's growth engine: four ways in around the circle feed the product in the middle; referrals, community posts and customer stories come back and feed the ways in"><div class="engin" id="engin"><svg aria-hidden="true" id="engsvg"></svg><div id="enodes" style="display:contents"></div><div class="eloop"><b>The engine turns:</b> what comes back feeds the ways in. Arrows show sourced links only</div></div></div>
+<details class="how"><summary>Inbound, outbound, paid: what each word means</summary><p><b>Inbound</b>: people find Viktor on their own, through search, comparison pages, LinkedIn, YouTube or a friend. <b>Outbound</b>: Viktor reaches out first, through sales. <b>Paid</b>: Viktor buys attention with ads. Paid often counts as inbound, because the buyer still chooses to click, so we show it on its own as Viktor's biggest part. Every part leads to the same place in the middle: the product, where a team signs up and starts on its own. The size of each flow is not public, so the map shows how the parts connect, not how big each one is.</p></details></article>
+<article class="card"><div class="ch"><h3>Matt Swulinski's growth theory</h3><span class="sub">Viktor's head of growth, on 20VC and Startup Discovery, 2026</span></div><div class="steps two" id="theory"></div></article>
+<article class="card">
+<div class="ch"><h3>Six steps from ad to the next team</h3></div>
+<div class="flow arrows" id="flow"></div>
+</article>
+<article class="card">
+<div class="ch"><h3>How fast a team covers its cost</h3></div>
+<div id="eqs" style="display:grid;gap:14px"></div>
+<details class="how"><summary>What this leaves out</summary><p>Revenue, not profit: AI token costs are not public. $610 is an average, and about $2K is the most Viktor says it can spend, not the actual cost.</p></details>
+</article>
+
+<div class="grid">
+<article class="card w7">
+<div class="ch"><h3>The loop underneath</h3></div>
+<div class="flow arrows" id="loop"></div>
+<p class="sub">You meet Viktor by working next to someone who uses it. Then Viktor pays for the step most loops leave to luck: one company telling another.</p>
+</article>
+<article class="card w5">
+<div class="ch"><h3>Why small teams first</h3></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Under 100 people</th><th>Thousands</th></tr></thead><tbody id="small"></tbody></table></div>
+<details class="how"><summary>Where the tests come from</summary><p>Wes Bush's product-led questions, quoted in Maja Voje's book. Matt Swulinski focuses on teams under about 50 people. Some small teams already pay $20,000 to $50,000 a month.</p></details>
+</article>
+</div>
+<article class="card"><div class="ch"><h3>What Viktor offers today</h3><span class="sub">From viktor.com, read 18 December 2026</span></div><div class="mk tiles" id="offer"></div></article><article class="card">
+<div class="ch"><h3>How Viktor got here</h3></div>
+<div class="flow arrows" id="tnn" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"></div>
+</article><article class="card">
+<div class="ch"><h3>Five GTM stages, five steps taken</h3><span class="sub">Maja Voje's staircase</span></div>
+<div class="flow arrows" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))">
+<div><h4>Proof of concept</h4><b>Feb 2026</b><p>Early access inside Slack</p></div>
+<div><h4>Proof of monetization</h4><b>$1M</b><p>Annual recurring revenue on day one of early access</p></div>
+<div><h4>A scalable motion</h4><b>$15M</b><p>Run rate about ten weeks in, with paid Meta and Google as the main engine</p></div>
+<div style="background:var(--rose)"><h4>Sustainable business model</h4><b>7,800</b><p>Paying teams and about $57M ARR. The public numbers place Viktor here today</p></div>
+<div><h4>Market expansion</h4><b>4 offices</b><p>Warsaw, Munich, Dublin and New York, plus an enterprise page with paid pilots</p></div>
+</div>
+<details class="how"><summary>How we placed it</summary><p>The stages come from Maja Voje's Go-To-Market Strategist. The figures come from Reworked, Fortune, Matt Swulinski on Startup Discovery and Viktor's careers page. The placement is our reading of them.</p></details>
+</article><article class="card">
+<div class="ch"><h3>Unit economics we can and can't see</h3></div>
+<div class="mk tiles" id="ue"></div>
+</article><article class="card">
+<div class="ch"><h3>The motion in GTM terms</h3></div>
+<div class="chan" id="motion"></div>
+<details class="how"><summary>Read it as one sentence</summary><p>A bottoms-up, product-led motion: self-serve sign-up, $100 of credits as the free tier, usage-based pricing. Acquisition is paid-led. Five active users in a workspace act as a team-level PQL (product-qualified lead), because churn drops below 1% from there. The new chief revenue officer adds sales-assist and enterprise on top: land and expand.</p></details>
+</article><article class="card">
+<div class="ch"><h3>Six GTM decisions, graded</h3><span class="sub">Kat's view</span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>What Viktor chose</th><th>What it means</th><th>Grade</th></tr></thead><tbody id="six"></tbody></table></div>
+</article><article class="card">
+<div class="ch"><h3>What is not public yet</h3></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Not public yet</th><th>Why it matters</th></tr></thead><tbody id="need"></tbody></table></div>
+</article></div><div class="sp" id="s-paid"><div class="say"><p>Paid is the engine, and Viktor runs it like a lab: hundreds of new ads a month, each one a test to learn from.</p></div><article class="card"><div class="ch"><h3>What Maja Voje's book adds on paid</h3><span class="sub">Go-To-Market Strategist (2023)</span></div><div class="ins" id="pbook"></div></article>
+<div class="mk tiles" id="paidk"></div>
+<div class="grid">
+<article class="card w7">
+<div class="ch"><h3>How Matt Swulinski runs paid</h3><span class="sub">His rules, 20VC, August 2026</span></div>
+<div class="steps" id="prules"></div>
+</article>
+<article class="card w5">
+<div class="ch"><h3>What we can't see from outside</h3></div>
+<ul class="ticks2" id="pneed"></ul>
+<p class="sub">Next look: Meta Ad Library and LinkedIn Ad Library, to count live ads and read the angles.</p>
+</article>
+</div><article class="next"><small>Next step</small><h3>Real customers in every ad</h3><p>Viktor already makes ads in volume. The next step is to fill that volume with its own customers.</p><div class="steps nx"><div><span><b>Turn the 13 customer stories into ads</b><span>A real person, a real task, one number. Hundreds of new ads a month need exactly this kind of material</span></span></div><div><span><b>Report search and social apart</b><span>Search and comparison pages catch people already looking. Meta and YouTube create new interest. Each gets its own payback number</span></span></div><div><span><b>Remind new sign-ups with how-to clips</b><span>Short Couch Sessions clips for teams still under five users, the point where teams stay</span></span></div></div><p class="bk">From the book: judge paid on payback, capture demand before creating it, keep fresh creative as clickthroughs wear out.</p></article></div><div class="sp" id="s-content"><div class="say"><p>The company page shares Viktor's big moments: funding, partners and launches. Creators add their own stories of using it.</p></div><article class="card"><div class="ch"><h3>What the numbers say</h3></div><div class="ins" id="cins"></div></article>
+<div class="row3">
+<article class="card">
+<div class="kh"><span><span class="dot"></span>Reactions per 10k followers</span><span id="k1vs"></span></div>
+<div class="big"><span id="k1"></span> <span class="tag up" id="k1t"></span></div>
+<p class="sub" id="k1s"></p>
+<div aria-label="Pick a company to show" class="pick" role="group"><span>Show</span><button aria-pressed="true" data-co="Viktor">Viktor</button><button aria-pressed="false" data-co="Lindy">Lindy</button><button aria-pressed="false" data-co="Dust">Dust</button><button aria-pressed="false" data-co="Manus">Manus</button></div>
+<div class="segbar"><div class="track" id="trk"></div><div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div><div class="bubble" id="bub"></div></div>
+<div class="trio"><div>Followers<b id="k1a"></b></div><div>Median reactions<b id="k1b"></b></div><div>Posts a week<b id="k1c"></b></div></div>
+</article>
+<article class="card">
+<div class="kh"><span><span class="dot"></span>Last 10 posts</span><span>own posts, median <b>40</b></span></div>
+<div class="split">
+<div><p style="font-size:15px;font-weight:500">Company news</p><div class="big">110 <span class="tag up">4x</span></div><p class="sub" style="margin-top:6px">product posts</p></div>
+<div aria-label="Reactions on the last 10 posts, from 11 to 542" class="vbars" id="vb" role="img"></div>
+</div>
+<div class="inset"><div class="trio"><div>Best post<b>542</b></div><div>Creator posts<b>3 of 10</b></div><div>Lowest<b>11</b></div></div><p class="sub">The Series B post earned 14x the median.</p></div>
+</article>
+<article class="card">
+<div class="kh"><span><span class="dot"></span>A 20-post sample</span><span>27 Nov to 15 Dec</span></div>
+<div class="mk" id="smk"></div>
+</article>
+</div>
+<article class="card">
+<div class="ch"><h3>The content loop</h3><span class="sub">viktor.com blog and sitemap, read December 2026</span></div>
+<div class="flow arrows" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">
+<div><h4>A rival launches</h4><b>156</b><p>comparison pages, one for every tool a buyer weighs Viktor against</p></div>
+<div><h4>Viktor writes about it</h4><b>5-15</b><p>blog posts a day in December, many on new launches from the big AI labs</p></div>
+<div><h4>Search and AI tools send teams</h4><b>2,544</b><p>sign-ups from unpaid search and AI tools, 3 August to 27 November</p></div>
+</div>
+<p class="loopnote"><b>2.6%</b> of Google visits turned into sign-ups: 2,003 of 77,330. ChatGPT sent 85% of the visits that came from AI tools.</p>
+</article>
+<div class="grid">
+<article class="card w8">
+<div class="ch"><h3>Reactions on the last 10 posts</h3><span class="sub">7 to 15 December 2026, highest first</span></div>
+<div aria-label="Reactions on the last 10 posts, from 11 to 542, own-post median 40" class="cols" id="posts" role="img"></div>
+<div class="lg"><span><i style="background:var(--red)"></i>Company news</span><span><i style="background:var(--red2)"></i>Product</span><span><i style="background:var(--chrome)"></i>Creators and media</span><span>Dashed: median 40</span></div>
+</article>
+<article class="card w4">
+<div class="ch"><h3>Median by post type</h3></div>
+<div class="hb" id="kinds"></div>
+<p class="sub">Funding, a partner and the Fellowship: median 110. Product posts: 28. The product sells in ads. The page sells the company.</p>
+</article>
+</div>
+<div class="grid">
+<article class="card w7">
+<div class="ch"><h3>Today's five pillars</h3><span class="sub">Median reactions, posts in brackets</span></div>
+<div class="hb" id="pil"></div>
+<p class="sub">The best creator post (160) was the most specific: Shannon Smith's outbound workflow, the tool named, about 20 hours saved. A sunset cruise and an essay on AI prices earned 15 and 6.</p>
+</article>
+<article class="card w5">
+<div class="ch"><h3>What the feed looks like</h3></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Earns the most</th><th>Also in the feed</th></tr></thead><tbody id="wt"></tbody></table></div>
+</article>
+</div>
+
+<article class="card">
+<div class="ch"><h3>What the feed covers, by buyer stage</h3></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Buyer stage</th><th>Lead with</th><th>Viktor's feed today</th></tr></thead><tbody id="ms"></tbody></table></div>
+</article>
+<article class="card">
+<div class="ch"><h3>Viktor's LinkedIn next to eight rivals</h3><div class="btns"><button id="filt">Show: all metrics</button><button class="dk" id="csv">Copy CSV</button></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Company</th><th class="n">Followers</th><th class="n">Staff listed</th><th class="n">Typical post</th><th class="n">Per 10k</th><th class="n">Posts a week</th><th>Note</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<details class="how"><summary>How we read these</summary><p>Public LinkedIn pages, 17 December 2026. Typical post is the median reactions on each page's own recent posts, 6 to 10 per page. Per 10k is that median divided by followers, times 10,000: for Viktor, 40 ÷ 22,709 × 10,000 = 17.6. A small, recent sample, so a snapshot rather than a study. All eight are on Viktor's own comparison pages. Jace AI, the founders' earlier product, has 1,446 followers and one recent post, so it is left out.</p></details>
+</article><article class="next"><small>Next step</small><h3>Let the Fellowship and the team tell the story</h3><p>In February 2027, fellows join six teams at Viktor for four weeks. Each of them can share what they learn, week by week, from inside a company that became a unicorn in ten months.</p><div class="steps nx"><div><span><b>One weekly post per fellow, per track</b><span>Partnerships, Security, Builder, Creative, Content and Growth: what the work looks like, what they shipped, what surprised them</span></span></div><div><span><b>Follow the four stops as a series</b><span>Join your team, own a piece of the work, go deeper, finish strong. A built-in story arc for each fellow</span></span></div><div><span><b>The team as the funnel</b><span>Builders share what they ship each week, like the 18k pull requests in November. Leaders share how Viktor grows. Every post points to a person, not only the page</span></span></div><div><span><b>Keep the sharing going after February</b><span>Fellows become alumni who keep posting, and next year's cohort brings new voices</span></span></div></div><p class="bk">Why it fits: posts from people reach further than company pages, and specific posts with a number already do best in Viktor's feed.</p></article></div><div class="sp" id="s-partners"><div class="say"><p>Creators, affiliates and partners carry Viktor to teams that ads alone would not reach.</p></div>
+<div class="mk tiles" id="cmk"></div>
+<div class="grid">
+<article class="card w6">
+<div class="ch"><h3>What the creator posts show</h3></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Post</th><th class="n">Reactions</th><th>Why</th></tr></thead><tbody id="crp"></tbody></table></div>
+<p class="sub">Five of the eight end with almost the same closing line, an invitation to start free.</p>
+</article>
+<article class="card w6">
+<div class="ch"><h3>Partners so far</h3></div>
+<div class="steps" id="parts"></div>
+</article>
+</div><article class="next"><small>Next step</small><h3>Make every creator post as specific as the best one</h3><p>The best creator post named one workflow and one result. That is a brief Viktor can give every creator.</p><div class="steps nx"><div><span><b>One workflow and one number in every brief</b><span>The task, the tool, the time saved, in the creator's own words</span></span></div><div><span><b>One partner per niche</b><span>Payhawk is the model: a partner that brings its own audience and a shared customer story</span></span></div><div><span><b>Connect the Partnerships fellows</b><span>The Fellowship's Partnerships track works on real deals with companies, communities and influencers</span></span></div></div><p class="bk">From the book: partners work when the value is mutual, the start is small and people run it, not automation.</p></article></div><div class="sp" id="s-events"><div class="say"><p>Viktor brings people into the room: a four-week Fellowship in Warsaw, a $10K review challenge and Couch Sessions on video.</p></div>
+<div class="mk tiles" id="evk"></div>
+<article class="card"><div class="ch"><h3>The Fellowship, week by week</h3><span class="sub">viktor.com/fellowship, read 18 December 2026</span></div><div class="flow arrows" id="fweeks"></div><div class="chan" id="ftracks"></div></article>
+<article class="card"><div class="ch"><h3>What the book says about events and community</h3><span class="sub">Go-To-Market Strategist (2023)</span></div><div class="ins" id="ebook"></div></article>
+<article class="next"><small>Next step</small><h3>Make the Fellowship a yearly community</h3><p>The Fellowship already brings builders, marketers and creators to Warsaw. The next step is to keep them close after the four weeks.</p><div class="steps nx"><div><span><b>A yearly cohort with alumni</b><span>Each cohort joins an alumni group that meets, shares and helps pick the next one</span></span></div><div><span><b>Couch Sessions, live</b><span>A small live session in a city where Viktor has many teams, with a customer on the couch</span></span></div><div><span><b>Challenges that leave something behind</b><span>Each challenge, like the $10K review challenge, ends with the best entries shared as stories</span></span></div></div><p class="bk">From the book: events keep working while other channels wear out, and community needs steady care, about six hours a week.</p></article></div></section>
+<section class="view" id="v-market"><article class="card">
+<div class="ch"><h3>Three markets, three stages</h3></div>
+<div class="flow" id="three" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"></div>
+<p class="loopnote"><b>Five use-case segments</b> inside the small-team market: agencies, ecommerce, software, education and coaching, professional services. Each has its own pages on viktor.com.</p>
+</article><article class="card">
+<div class="ch"><h3>Where Viktor shines</h3></div>
+<div class="mk" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+<div><b>6 places</b><span>Slack, Teams, Discord, Google Chat, Telegram and email. Viktor works wherever the team already talks</span></div>
+<div><b>1 price</b><span>per workspace, not per seat, so the whole team can use it</span></div>
+<div><b>9,800+</b><span>tools it connects to</span></div>
+<div><b>Whole jobs</b><span>Viktor Jobs takes an outcome, plans it, does the work and asks before spending money</span></div>
+<div><b>~490</b><span>releases by mid-December 2026, often several a day</span></div>
+<div><b>Under 1%</b><span>monthly churn once five people on a team use it</span></div>
+</div>
+<p class="sub">From viktor.com, its changelog and Matt Swulinski on Startup Discovery, read 18 December 2026.</p>
+</article><div class="row3" id="rk"></div><article class="card">
+<div class="ch"><h3>Side by side</h3></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Rival</th><th>Where it works</th><th>Who pays, and how</th><th>What works for them</th><th>Viktor's answer</th><th>Overlap</th></tr></thead><tbody id="riv"></tbody></table></div>
+<details class="how"><summary>Where this comes from</summary><p>Columns two to four come from Viktor's comparison pages, which quote each rival's site. Overlap is Kat's view: how close each tool sits to Viktor in place and buyer.</p></details>
+</article></section>
+<section class="view" id="v-sources"><article class="card">
+<div class="ch"><h3>Who is quoted</h3></div>
+<div class="who">
+<div><i>MV</i><span><b>Maja Voje</b><p>Go-to-market adviser, author of Go-To-Market Strategist (2023). Her book is a method for choosing how to grow. Her numbers are rules of thumb, not studies.</p></span></div>
+<div><i class="s">MS</i><span><b>Matt Swulinski</b><p>Head of growth at Viktor, before that Superhuman and Wispr Flow. Spoke on 20VC (15 August 2026) and Startup Discovery (autumn 2026). His numbers are what he said, not audited figures.</p></span></div>
+</div>
+</article><div class="srcs" id="srcs"></div></section>
+<p class="foot">An independent case study by Kat. Figures are a snapshot from 17 December 2026.</p>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id)||document.createElement('div');
+const fmt=v=>v==null?'n/a':v.toLocaleString('en-US');
+const C=[
+ {n:'Viktor',g:'Viktor',f:22709,p:85,m:40,r:17.6,w:5.4,st:'Top per follower'},
+ {n:'xAI (Grok)',g:'Big AI',f:409477,p:6975,m:481,r:11.7,w:10.0,st:'Posts most'},
+ {n:'Lindy',g:'Agent startup',f:22947,p:56,m:25,r:10.9,w:0.5,st:'Same size as Viktor'},
+ {n:'Dust',g:'Agent startup',f:50226,p:189,m:30,r:6.0,w:7.0,st:'Posts more, earns less'},
+ {n:'Manus',g:'Agent startup',f:136793,p:221,m:72,r:5.3,w:5.4,st:'6x the followers'},
+ {n:'Anthropic (Claude)',g:'Big AI',f:5919409,p:6838,m:2172,r:3.7,w:1.6,st:'Claude Tag competes'},
+ {n:'OpenAI (ChatGPT)',g:'Big AI',f:12447050,p:12819,m:3187,r:2.6,w:3.0,st:'Biggest audience'},
+ {n:'Microsoft Copilot',g:'Big AI',f:749574,p:null,m:96,r:1.3,w:4.1,st:'Showcase page'},
+ {n:'Superhuman',g:'Big AI',f:266511,p:4416,m:14,r:0.5,w:1.9,st:'Grammarly page'}];
+let co='Viktor',all=true;
+const P='#6E47FF',D='#150079';
+const short=n=>n.replace(/ \(.*\)/,'');
+const hb=(id,rows,dec,pre='',suf='')=>{const mx=Math.max(...rows.map(r=>r[1]));$(id).innerHTML=rows.map(([n,v,c])=>`<span>${n}</span><span class="t"><i style="width:${v/mx*100}%;background:${c}"></i></span><b>${pre}${dec?v.toFixed(dec):fmt(v)}${suf}</b>`).join('')};
+const SMALL=['Viktor','Lindy','Dust','Manus','xAI (Grok)'];
+const coRows=(key,set)=>C.filter(c=>!set||set.includes(c.n)).filter(c=>c[key]!=null).map(c=>[short(c.n),c[key],c.n===co?'var(--red2)':'var(--chrome2)']);
+
+const render=()=>{
+ const c=C.find(x=>x.n===co),o=co==='Viktor'?C.find(x=>x.n==='Lindy'):C[0],rank=[...C].sort((a,b)=>b.r-a.r).indexOf(c)+1;
+ $('k1').textContent=c.r.toFixed(1);const d=Math.round((c.r/o.r-1)*100);$('k1t').textContent=(d>0?'+':'')+d+'%';$('k1vs').innerHTML=`vs ${short(o.n)} <b>${o.r.toFixed(1)}</b>`;$('k1t').className='tag'+(d>0?' up':'');
+ $('k1s').innerHTML=`Typical own post, December 2026. <b>#${rank}</b> of nine pages`;
+ $('k1a').textContent=fmt(c.f);$('k1b').textContent=c.m;$('k1c').textContent=c.w.toFixed(1);
+ $('trk').innerHTML=`<i style="width:${c.r/20*100}%;background:var(--red2)"></i><i style="width:${Math.max(0,o.r-c.r)/20*100}%;background:var(--chrome2)"></i>`;
+ $('bub').style.left=Math.min(80,Math.max(20,c.r/20*100))+'%';$('bub').innerHTML=`${short(c.n)} ${c.r.toFixed(1)} <span class="tag up">${c.m} median</span>`;
+ $('cmp').innerHTML=C.map(x=>`<tr class="${x.n===co?'me':''}"><td>${x.n}<small>${x.g}</small></td><td class="n">${fmt(x.f)}</td><td class="n">${fmt(x.p)}</td><td class="n">${fmt(x.m)}</td><td class="n">${x.r.toFixed(1)}</td><td class="n">${x.w.toFixed(1)}</td><td><span class="st ${x.n==='Viktor'?'g':''}">${x.st}</span></td></tr>`).join('');
+ const hide=[3,6];const t=$('cmp').closest('table');hide.forEach(i=>t.querySelectorAll(`tr>*:nth-child(${i})`).forEach(e=>e.style.display=all?'':'none'));
+ };
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>{co=b.dataset.co;document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+$('filt').addEventListener('click',()=>{all=!all;$('filt').textContent='Show: '+(all?'all metrics':'key metrics');render()});
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)};
+$('csv').addEventListener('click',async()=>{const csv=['Company,Group,Followers,Staff listed,Typical post,Per 10k,Posts a week',...C.map(x=>[`"${x.n}"`,x.g,x.f,x.p??'',x.m,x.r,x.w].join(','))].join('\n');try{await navigator.clipboard.writeText(csv);toast('CSV copied')}catch(e){toast('Copy not allowed here')}});
+render();
+
+const spark=pts=>{const mx=Math.max(...pts),mn=Math.min(...pts);const d=pts.map((v,i)=>`${i?'L':'M'}${(i/(pts.length-1)*100).toFixed(1)} ${(30-(v-mn)/(mx-mn||1)*26).toFixed(1)}`).join(' ');return `<svg viewBox="0 0 100 34" preserveAspectRatio="none" style="width:100%;height:34px" aria-hidden="true"><path d="${d}" fill="none" stroke="${P}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+const K=[['Paying teams','7,800','about <b>$7,300</b> a year each, our maths',null,'Matt Swulinski, Startup Discovery, autumn 2026'],
+['Teams that leave each month','<1%','once <b>5 people</b> in a team use Viktor',null,'Matt Swulinski, Startup Discovery'],
+['Team sign-ups','84,000+','in the first <b>ten months</b>',null,'Viktor, November 2026, via Reworked'],
+['Cost to win a team','~$2K','what Viktor can spend, <b>free credits</b> included',null,'Matt Swulinski, 20VC, August 2026: a couple thousand dollars']];
+$('kpis').innerHTML=K.map(([l,v,d,s,n])=>`<article class="card" style="gap:8px"><div class="kh"><span><span class="dot"></span>${l}</span></div><div class="big" style="font-size:36px">${v}</div><p class="sub">${d}</p>${s?spark(s):''}<p class="sub" style="font-size:12px">${n}</p></article>`).join('');
+
+const posts=[[542,'n','Series B'],[110,'n','Payhawk'],[86,'n','Fellowship'],[40,'p','Holiday gift'],[36,'p','Couch Sessions'],[34,'r','Linda, paid creator'],[23,'r','Seb Johnson, podcast clip'],[19,'p','What is new'],[19,'r','Gohar Zaman, paid creator'],[11,'p','Product Hunt']];
+const col={n:'var(--red)',p:'var(--red2)',r:'var(--chrome)'};
+const top=542,sc=v=>Math.sqrt(v/top);
+$('vb').innerHTML=posts.map(([v,k])=>`<i style="height:${Math.max(4,sc(v)*100)}%;background:${col[k]}"></i>`).join('');
+$('posts').innerHTML=posts.map(([v,k,l])=>`<div title="${l}: ${v} reactions"><span>${v}</span><i style="height:${Math.max(2,sc(v)*85)}%;background:${col[k]}"></i></div>`).join('')+`<p class="med" style="bottom:${sc(40)*85}%"><span>median 40</span></p>`;
+hb('kinds',[['News',110,'var(--red)'],['Product',28,'var(--red2)'],['Creators',23,'var(--chrome)']]);
+$('cmk').innerHTML=[['10-15%','of new teams come from affiliates'],['10-15%','of revenue goes back to the affiliate'],['30%','of paid spend sits behind creators\' own posts'],['8 of 20','LinkedIn posts in the sample are by creators or a podcast host']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+const V=[['Feb 26',1,'Launch','c'],['Apr 26',15,'Week ten, run rate','c'],['Sep 26',50,'Run rate','c'],['Oct 26',57,'Podcast figure','m']];
+const mo={'Feb 26':0,'Apr 26':2.5,'Sep 26':7,'Oct 26':8.5,'Dec 26':10};
+const svg=$('val');
+const draw=()=>{const w=svg.clientWidth,h=170,L=40,R=w-6,T=14,B=h-24;if(w<60)return;const X=k=>L+(R-L)*mo[k]/10,Y=v=>B-(v/60)*(B-T);
+ const cs=V.filter(p=>p[3]==='c');const d=cs.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' ');
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=[0,30,60].map(g=>`<text x="0" y="${Y(g)+4}" font-size="11" fill="var(--mute)">$${g}M</text><line x1="${L}" x2="${R}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)"/>`).join('')+
+ `<path d="${d}" fill="none" stroke="${P}" stroke-width="2.5" stroke-linejoin="round"/>`+
+ V.map(p=>p[3]==='m'?`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--card)" stroke="#8F949B" stroke-width="2" stroke-dasharray="2 2"><title>About $57M, said on a podcast</title></circle><text x="${X(p[0])}" y="${Y(p[1])-10}" font-size="11" fill="var(--mute)" text-anchor="middle">~$57M said</text>`:`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${p[1]===50?5:3}" fill="${P}"><title>${p[0]}: $${p[1]}M, ${p[2]}</title></circle>`).join('')+
+ `<text x="${L}" y="${h-4}" font-size="11" fill="var(--mute)">Feb 2026</text><text x="${R}" y="${h-4}" font-size="11" fill="var(--mute)" text-anchor="end">Dec 2026</text>`+
+ `<g transform="translate(${Math.max(L,X('Apr 26')-10)},${Y(15)-36})"><rect width="128" height="28" rx="14" fill="var(--card)" stroke="var(--line)"/><text x="12" y="18" font-size="13" font-weight="600" fill="var(--ink)">$15M</text><rect x="54" y="6" width="66" height="16" rx="8" fill="#F1EDFF"/><text x="87" y="18" font-size="10" font-weight="600" fill="${P}" text-anchor="middle">Week ten</text></g>`};
+new ResizeObserver(draw).observe(svg);
+
+$('tl').innerHTML=[['Before Viktor',[['Aug 2023','Founded','Fryd Wiatrowski and Peter Albert leave Meta and start the company'],['Jun 2024','$2.9M','Pre-seed for Jace, a browser agent'],['Feb 2025','Email','Jace moves into email']]],
+['Launch',[['Feb 2026','$1M ARR','Early access opens. The demo video gets 2.5M views in a week'],['Mar 2026','Slack','Slack approves Viktor and it launches there'],['Apr 2026','$15M','Run rate ten weeks in, with 2,000+ organisations']]],
+['Scale',[['May 2026','$75M','Series A led by Accel. Slack\'s founders invest'],['Jun 2026','Teams','Viktor joins Microsoft Teams'],['Sep 2026','$50M','Run rate, seven months after launch'],['Nov 2026','84,000+','Team sign-ups. Viktor gets an email address'],['Dec 2026','$2B','$100M Series B, led by DST Global. Viktor Jobs ships','top']]]].map(([h,st])=>`<div class="ph" style="--n:${st.length}"><small>${h}</small><div class="tst">${st.map(([d,b,p,c])=>`<div${c?` class="${c}"`:''}><span>${d}</span><b>${b}</b><p>${p}</p></div>`).join('')}</div></div>`).join('');
+
+$('recs').innerHTML=[['High','Paid','"I hired Viktor" ads from the 13 customer stories','Hundreds of new ads a month need real faces and real numbers','Cost per paying team'],
+['High','Content','Three leaders and ten builders post on LinkedIn','Only one of 20 posts comes from the team, so there is lots of room here','Team members posting each month'],
+['High','Paid and web','One niche at a time, agencies first','The agencies page is ready for a polish: a few typos and sample demo clients','Sign-up to paid, by niche'],
+['Medium','Search','YouTube reviews that AI answer engines can quote','156 comparison pages exist. Video is the next place people search','Mentions in AI answers'],
+['Medium','Product','Show Spaces in onboarding','Matt Swulinski sees room for more awareness, even inside Viktor','Teams using Spaces'],
+['Medium','Proof','Publish the share of teams past five users','The strongest proof that Viktor sticks','That share, each quarter']].map(([p,c,a,w,m])=>`<tr><td><span class="pill ${p==='High'?'hi':''}">${p}</span></td><td><span class="thr m">${c}</span></td><td><b class="a">${a}</b><span class="why">${w}</span></td><td>${m}</td></tr>`).join('');
+
+$('flow').innerHTML=[['Get seen','400-500','new ads a month for every $100K on Meta. Plus Google, YouTube and creators','Matt Swulinski, 20VC','Spend per channel'],
+['Sign up','84,000+','team sign-ups. $100 of free credits. No card, no sales call','Viktor, Nov 2026','Sign-up to install rate'],
+['Install','9,800+','tools to connect. Viktor joins Slack or Teams channels and starts working','viktor.com, Dec 2026','Time to first useful task'],
+['Spread','5 users','The magic number. Past five active users, fewer than 1 in 100 teams leave a month','Matt Swulinski, Startup Discovery','Churn below five users'],
+['Pay','7,800','paying teams. $50 to $50,000 a month on a usage slider, with top-ups','Matt Swulinski; viktor.com','Payback after token costs'],
+['Bring the next team','10-15%','of new teams come from affiliates. The goal: 35-45% from organic and word of mouth','Matt Swulinski, 20VC','Organic share today']].map(([h,b,p,q,g])=>`<div><h4>${h}</h4><b>${b}</b><p>${p}</p><span class="q">${q}</span><span class="gap">Not public: ${g}</span></div>`).join('');
+
+$('chan').innerHTML=[['s1','Paid','Meta, Google, YouTube. The core','paid'],['s1','Product-led','Free credits, no sales call','run'],['s1','Partners','Affiliates, creators, Payhawk','partners'],['s1','Inbound','156 comparison pages, LinkedIn, YouTube','content'],['s2','Outbound','Lifecycle email likely. Cold outreach not visible',''],['s2','Account-based','Enterprise pilots, by hand',''],['','Community','Not seen yet','']].map(([c,a,b,g])=>`<div class="${c}"${g&&g!=='run'?` data-sub="${g}" data-go role="link" tabindex="0"`:''}><b>${a}${g&&g!=='run'?' →':''}</b>${b}</div>`).join('');
+
+$('need').innerHTML=[['Who does outbound, and to whom?','Big sign-ups may get a call. We can\'t see it'],['Payback after token costs','Tells how hard paid can push'],['Churn for teams under five users','Most sign-ups start below five'],['Organic share today, against the 35-45% goal','Shows if the loop is working'],['Which niches pay most','Decides the next niche page'],['Paying teams inside companies of 1,000+','Sizes the move upmarket']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+
+$('small').innerHTML=[['Same job for everyone?','Yes, one agent sees it all','No, each team has its own systems'],['Set up alone?','Install, add to channels, done','IT and security review first'],['Who decides?','The founder buys and uses it','One buyer for everyone']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+
+$('loop').innerHTML=[['A team adds Viktor','','It works in the channels unasked'],['Colleagues see it','','Five or more start using it'],['They tell others','','Posts, referrals, affiliate links']].map(([h,b,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('');
+
+$('bets').innerHTML=[['Niche by niche','Each niche needs its own stories. There are 13 in all'],['From tasks to outcomes (Jobs)','Outcomes raise the bar for trust, so proof matters even more'],['Software per business (Spaces)','Matt Swulinski says it deserves more awareness, even inside Viktor'],['Bigger companies, later','Claude Tag, Slackbot and Copilot build their own']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+
+$('srcs').innerHTML=[['LinkedIn company pages','Viktor and the eight companies on its comparison pages, read 17 December 2026: followers, staff listed and recent own posts. Typical post is the median.'],
+['Matt Swulinski on 20VC, 15 August 2026','Head of growth at Viktor. Ads per $100K, creator spend, affiliates, cost to win a customer, organic target, core channels. thetwentyminutevc.com/matt-swulinski'],
+['Matt Swulinski on Startup Discovery, autumn 2026','About $57M ARR, 7,800 paying teams, churn under 1% past five users, 3,300 integrations, the focus on small teams. youtubesummary.com/summary/2hgdgHMjHf0'],
+['Maja Voje, Go-To-Market Strategist (2023)','Seven channels, growth loops, the product-led test (from Wes Bush), capture demand first, cost rules of thumb. Our notes: Kat/knowledge/domains/gtm-by-maja/'],
+['Funding press','Series A $75M, Fortune, 19 May 2026. Series B $100M at $2B, $50M run rate reached in September, SiliconANGLE and Reworked, 7 December 2026. Pre-seed $2.9M, SiliconANGLE, June 2024.'],
+['Viktor blog and sitemap','AI referral traffic and sign-ups, 3 August to 27 November 2026. The Payhawk partnership post, 15 December 2026. Blog pace and use-case pages from the sitemap, read 18 December 2026.'],
+['viktor.com','Pricing, 13 customer stories, 156 comparison pages and the agencies page, read December 2026. The ten comparison pages in the footer (ChatGPT, Claude Cowork, OpenClaw, Claude Tag, Tasklet, Lindy Teammate, Grok Bot, Microsoft Copilot, Superhuman Go, Coworker) read 18 December 2026, at viktor.com/compare.']].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+
+
+const RV=[
+ ['Claude Tag','Anthropic','In-channel','Slack channels and threads. Teams on a waitlist','Claude Team and Enterprise orgs. Slack users need no seat of their own','Inside the Claude plan buyers already have. Reads channels and replies untagged','Slack and Teams today, any model, 9,800+ tools','h',null,82,30],
+ ['Lindy Teammate','Lindy','In-channel','Slack first, web chat, iMessage, phone calls','Whole team, billed per active user','Phone calls on its own number. Lindy Brain, a company wiki that updates itself','One price per workspace, not per seat','h',10.9,62,42],
+ ['Grok Bot','xAI','Agent','Own apps. Team Bots in Slack and Teams','Individuals and teams, Team and Enterprise plans','Show it a browser task once and it drafts a skill. Keeps working with the laptop closed','Lives in the thread, shared team context','h',11.7,64,22],
+ ['Microsoft Copilot','Microsoft','Suite copilot','Microsoft 365 apps and Teams','Per seat','Already inside Word, Excel, Outlook and Teams','One price per workspace, not per seat. 9,800+ tools','m',1.3,40,60],
+ ['Tasklet','Tasklet','Agent','Own apps. Each agent can get a Slack bot, email and phone','One person or a team, no per-user fee','Agents run 24/7 on schedules and webhooks. 3,000+ integrations','One employee instead of a platform of agents','m',null,30,20],
+ ['Claude Cowork','Anthropic','Agent','Claude app on web, desktop, mobile','The individual on a paid plan','Goal in, finished work out. 9,000+ marketplace connectors','Built for the team, not one person','m',null,22,18],
+ ['ChatGPT','OpenAI','Chatbot','chatgpt.com, desktop, mobile','Mostly individuals; Business for teams','The default AI tool. Memory grows with the plan','Does the work in the channel, not a chat window','l',2.6,16,74],
+ ['Superhuman Go','Superhuman','Agent','Writing surfaces, browser, apps, Slack mentions','Per user; custom agents on paid plans','Sits where people write. Agent store','Finished deliverables, not writing help','l',0.5,30,52],
+ ['OpenClaw','Open source','Self-hosted','Your machine, any chat app','One operator or a team that hosts it','Free, open, about 1,000 models','Managed, nothing to host','l',null,18,38],
+ ['Coworker','coworker.ai','Enterprise layer','Own Work, Code, Agents, Meet apps','Enterprises, custom pricing','Company memory across tools for big firms','Starts free, works in a day','l',null,10,56]];
+$('riv').innerHTML=RV.map(r=>`<tr><td><b style="font-weight:600">${r[0]}</b><small>${r[1]} · ${r[2]}</small></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td><span class="thr ${r[7]}">${{h:'High',m:'Medium',l:'Low'}[r[7]]}</span></td></tr>`).join('');
+$('rk').innerHTML=[['156','comparison pages','Viktor writes a page for every tool a buyer weighs it against'],['Per user','how Lindy, Copilot and Superhuman charge','Viktor charges one price per workspace, from $100 a month'],['17.6','Viktor reactions per 10k on LinkedIn','Lindy 10.9, xAI 11.7, Copilot 1.3']].map(([a,b,c])=>`<article class="card" style="gap:6px"><div class="kh"><span><span class="dot"></span>${b}</span></div><div class="big" style="font-size:36px">${a}</div><p class="sub">${c}</p></article>`).join('');
+$('smk').innerHTML=[['49','median, 11 company posts'],['19','median, 7 creator posts'],['542','the best post: Series B'],['1','post by someone on the team']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+hb('pil',[['Milestones and news (4)',99.5,'var(--red)'],['Team and how we work (4)',38,'var(--red2)'],['Product launches (4)',34,'#9E84FF'],['Community and challenges (1)',20,'var(--chrome)'],['Customer proof by creators (7)',19,'var(--chrome)']],0);
+$('wt').innerHTML=[['News with a number: the Series B (542), Payhawk (111), the Fellowship (88)','Product updates and launches, such as Product Hunt (12)'],['A specific workflow from a creator: outbound, 20 hours saved (160)','Demos from paid creators (19 to 34)'],['Proof the team builds fast: 18k pull requests with under 20 engineers (56, a staff post)','Team posts: one in this sample'],['Strong ideas already on video: the risk ladder and doing a task for the last time','These live inside video clips']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+$('lad').innerHTML=[['1','Founder-led','The founder posts content and does outreach',''],['2','Founder plus team','A content strategist, an SDR and LinkedIn ads join in','now'],['3','Leadership-led','Executives post as well as the founder',''],['4','People-led','Employees post too, supported by content and SDRs',''],['5','Multi-channel','Video, YouTube, newsletter and Meta ads on top','paid']].map(([n,t,d,m])=>`<div class="${m}"><span>Stage ${n}</span><b>${t}</b><p>${d}</p>${m==='now'?'<em>Viktor on LinkedIn today</em>':m==='paid'?'<em>Viktor\'s paid side is here already</em>':''}</div>`).join('');
+$('ms').innerHTML=[['Awareness','The problem and the use case','A few posts start from the problem'],['Acquisition','The most compelling capability','Most posts: launches, Code, Jobs'],['Activation','Guidance for one workflow','Couch Sessions only'],['Habit','Benefits backed by metrics','Creator posts, rarely with a number'],['Expansion','Adjacent capabilities','Code, Spaces and Payhawk, as announcements']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+$('tnn').innerHTML=[['Before, 2025','JaceAI','The team\'s first product, an AI email assistant. Viktor came next.'],['Launch, Feb to Jun 2026','Early adopters','Sign-ups through the product, paid ads catching demand that already exists. The founder posts launches.'],['Now, December 2026','A $2B company','Small teams are the core market. Paid, creators and affiliates run the engine. Senior hires arrive for revenue and marketing.']].map(([h,b,p])=>`<div><h4>${h}</h4><b style="font-size:19px">${b}</b><p>${p}</p></div>`).join('');
+$('plan').innerHTML=[['Hand it the outcome','Activation','30%','One workflow per post: the brief, the risk ladder, what came back','Product team, Couch Sessions hosts','Sign-ups from posts'],['Receipts','Habit','25%','A customer and one number: 19 events sold out in 20 days. 5 years of IT backlog cleared in 5 hours','Customers and creators, briefed for a number','Posts with a number'],['Built by 50 people','Trust','20%','How the team works: everything in public, 18k pull requests in November, "do it for the last time"','Fryd Wiatrowski, engineers, ten builders','Team members posting'],['The AI employee era','Awareness','15%','Points of view on the new category: usage pricing, "companies of yesterday"','Kieran Flanagan, Matt Swulinski, Fryd Wiatrowski','Reactions per 10k on leaders\' posts'],['Launches, told by a person','Acquisition','10%','Every launch as one builder\'s story, never a feature list','Whoever built it','Reactions on launch posts']].map(r=>`<tr><td><b class="a">${r[0]}</b><span class="why">${r[1]}</span></td><td><b class="a">${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+
+$('motion').innerHTML=[['s1','Motion','PLG, bottoms-up, self-serve'],['s1','ICP','Teams under 100 people; founder is buyer and user'],['s1','Beachheads','Agencies, ecommerce, startups'],['s1','Value metric','Credits, i.e. work done'],['s1','Acquisition','Paid social and search, creators, affiliates'],['s2','Next motion','Sales-assist and enterprise, land-and-expand']].map(([c,a,b])=>`<div class="${c}"><b>${a}</b>${b}</div>`).join('');
+const G={Strong:'s',Watch:'m','Next focus':'x'};
+$('six').innerHTML=[['Market','A horizontal AI employee in team chat','A new category, so buyers must learn it before they compare. 156 comparison pages catch people searching for ChatGPT, Claude and Copilot','Watch'],
+['Early customers','Teams under 100, where the founder buys and uses it','A tight ICP with one decision maker. 7,800 paying teams, almost all small','Strong'],
+['Product','Lives in Slack or Teams and works in the channel','Value in minutes. Five active users lock it in: churn under 1%','Strong'],
+['Pricing','Usage credits, $50 to $50,000 a month','Revenue grows as teams use more. Margin depends on token costs nobody has published','Watch'],
+['Positioning','An AI employee the whole company shares','Shared memory and one price per workspace. Claude Tag and Copilot now sit in the same channel','Watch'],
+['Growth','Paid first, plus creators and affiliates','Pays back in months. Next: grow the organic share toward the 35-45% goal','Next focus']].map(r=>`<tr><td><b class="a">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="thr ${G[r[3]]}">${r[3]}</span></td></tr>`).join('');
+$('ue').innerHTML=[['~$2K','CAC Viktor can spend'],['~$610','ARPA a month (our maths)'],['~3 mo','CAC payback on revenue'],['<1%','monthly logo churn past 5 users'],['~10%','of signed-up teams pay (7,800 of 80,000+, counted on different dates)'],['3 for 3','credits pass the book\'s value-metric tests: easy to grasp, tied to the work, grow with use'],['Not public','gross margin after tokens'],['Not public','NRR and expansion revenue']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+$('risk').innerHTML=[['Paid dependence','Blended CAC rises as ad channels saturate. The organic share is still growing toward the 35-45% goal'],['ICP drift','Enterprise deals pull the roadmap away from the SMB core that drives retention'],['Bundling','Platforms give "good enough" agents away inside seats buyers already own']].map(r=>`<tr><td><b style="font-weight:600">${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+
+const SG={Good:'s',Partly:'m',Unknown:'x',Not:'x'};
+$('three').innerHTML=[['Core: small teams','Scale','Same product, same segment. The job is efficient growth: lower blended CAC, more organic, stronger loops.'],['New use case, same segment','Expansion','Code, Jobs, Spaces and Payhawk sold to teams already paying. Expansion revenue, measured by NRR. Each product still has to prove its own aha.'],['Same use case, new segment','Enterprise, early','Pilots with large companies, on a version built for them. It runs on a different motion from the small-team engine: sales and pilots.']].map(([h,b,p])=>`<div><h4>${h}</h4><b style="font-size:20px">${b}</b><p>${p}</p></div>`).join('');
+const FT={'Fits now':'s','New motions only':'m','Done already':'x'};
+$('plays').innerHTML=[['Bullseye: keep 2-3 channels that repeat','Fits now','Paid social and search, plus affiliates and creators. Stop adding channels to the core; deepen these'],
+['About 10% of marketing on experiments','Fits now','Fund the tests from that 10%: people-led LinkedIn, YouTube for AI search, a community'],
+['Growth loops','Fits now','Measure the collaboration loop (teams reaching five users). Add a user-generated loop from the 30,000 tools customers built, and a distribution loop on shared apps and reports'],
+['Self-reported attribution','Fits now','Ask "how did you hear about us?" at sign-up. Creators and podcasts are dark social that platform analytics miss'],
+['Partners: start small, let credibility snowball','Fits now','Payhawk is the template. One partner per niche: an agency network, an ecommerce platform'],
+['Balfour\'s four fits: channel and model must match','New motions only','$610 a month per team pays for paid social. An enterprise contract needs a different channel: sales and ABM'],
+['ABM: a market of one','New motions only','Enterprise only. A dream list of about 20 accounts a quarter. The book\'s maths: at $100K LTV and a 10% win rate, 100 accounts per $1M'],
+['Community: give before you get','New motions only','Start from the Fellowship and the builders\' challenge. Only with 6+ hours a week, and only where members talk to each other'],
+['Do things that don\'t scale; founders sell','New motions only','Done in the core. Back in play for enterprise: founder-led enterprise deals until the playbook repeats'],
+['MVP tests, beachhead hunting, first pricing research','Done already','Done in the core. Re-run them only for a new segment']].map(r=>`<tr><td><b style="font-weight:600">${r[0]}</b></td><td><span class="thr ${FT[r[1]]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join('');
+$('short').innerHTML=[['The engine','Ads bring a team in. Five users keep it.','Viktor can spend about <b>$2K</b> to win a team. $100 of free credits do the selling. Once five people use it, fewer than <b>1 in 100</b> teams leave a month.','run','See how it grows'],
+['The stage','A unicorn built on small teams','Small teams are where Viktor grows today. Enterprise, Code, Jobs and Spaces are the next markets, each with its own go-to-market.','run','See where Viktor is now'],
+['The market','Small teams first, bigger markets next','Teams under 100 people are the core. Enterprise pilots and the newer products, <b>Code, Jobs and Spaces</b>, are the markets Viktor is opening.','market','See the market']].map(([k,h,p,g,l])=>`<article><small>${k}</small><h3>${h}</h3><p>${p}</p><a href="#" data-jump="${g}">${l} →</a></article>`).join('');
+const E=(a,b,c,op)=>`<div class="eq"><span><b>${a[0]}</b><small>${a[1]}</small></span><i>${op}</i><span><b>${b[0]}</b><small>${b[1]}</small></span><i>=</i><span class="r"><b>${c[0]}</b><small>${c[1]}</small></span></div>`;
+$('eqs').innerHTML=E(['$57M','revenue a year'],['7,800','paying teams'],['$7,300','a year per team, about $610 a month'],'÷')+E(['~$2K','to win one team'],['$610','earned each month'],['~3 months','until the team has paid for itself'],'÷');
+$('paidk').innerHTML=[['400-500','new ads a month for every $100K on Meta'],['30%','of paid spend behind creators\' own posts'],['~$2K','what Viktor can spend to win a team'],['~3 months','until a team pays that back (our maths)']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+$('prules').innerHTML=[['Start paid on day one','The fastest way to test a message'],['Make ads in volume','400-500 new ones a month for every $100K'],['Back the creators','30% of spend goes behind their own posts'],['Fix tracking first','Then test what each channel adds on top'],['Know the price of a team','1:1 early while funded, 3:1 on gross profit later'],['Keep a core three','Meta, Google and lifecycle email']].map(([a,b])=>`<div><span><b>${a}</b><span>${b}</span></span></div>`).join('');
+$('pneed').innerHTML=['Spend split across Meta, Google, YouTube and X','Cost per paying team, niche by niche','Payback after token costs','How many ads run right now, and which angles win','Share of sign-ups that never touched an ad'].map(x=>`<li>${x}</li>`).join('');
+$('pplan').innerHTML=[['"I hired Viktor" ads from the 13 customer stories','400-500 new ads a month need real faces and real numbers','Cost per paying team, by story'],
+['One niche at a time: an ad set and a page each, agencies first','The agencies page is ready for a polish: a few typos and sample demo clients','Sign-up to paid, by niche'],
+['Ask "How did you hear about us?" at sign-up','Creators and podcasts never show up in ad platform numbers','Self-reported share per channel'],
+['Retarget teams under five users with Couch Sessions clips','Five users is where teams stop leaving','Teams reaching five users'],
+['LinkedIn ads only for the enterprise list','About 20 dream accounts a quarter, account-based','Enterprise pilots started'],
+['YouTube reviews that AI answer engines can quote','Video is the next place buyers search after the 156 comparison pages','Mentions in AI answers']].map(r=>`<tr><td><b class="a">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('crp').innerHTML=[['Shannon Smith: her outbound workflow, tool named, about 20 hours saved',160,'Specific'],['Linda, paid creator',34,''],['Seb Johnson, podcast clip',23,''],['Gohar Zaman, paid creator',19,''],['A sunset cruise',15,'Broad'],['An essay on AI prices',6,'Broad']].map(([a,n,w])=>`<tr><td>${a}</td><td class="n"><b class="a">${n}</b></td><td>${w?`<span class="thr ${w==='Specific'?'s':'x'}">${w}</span>`:''}</td></tr>`).join('');
+$('parts').innerHTML=[['Affiliates','Bring 10-15% of new teams and keep 10-15% of the revenue'],['Payhawk','Payhawk customers get $100 off a first Viktor payment, Viktor customers get 3% cashback. The partner post earned 111 reactions, third best of the 20'],['Creators','Paid posts on LinkedIn, X and YouTube, plus the $10K challenge']].map(([a,b])=>`<div><span><b>${a}</b><span>${b}</span></span></div>`).join('');
+$('cplan').innerHTML=[['Brief every creator for one workflow and one number','The specific post earned 160. The broad ones earned 6 and 15','Median reactions on creator posts'],
+['Let creators write their own last line','Five posts share one closing line. Their own words would feel more personal','Sign-ups per creator'],
+['One partner per niche: an agency network, an ecommerce platform','Payhawk shows a partner story can travel','Teams from each partner'],
+['Point affiliates at agencies','One agency runs many clients, so one affiliate can bring many teams','Teams per affiliate'],
+['Grow a community from the Fellowship, later','Maja Voje: it needs 6+ hours a week and members who talk to each other','Members active each month']].map(r=>`<tr><td><b class="a">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('cad').innerHTML=[['4 a week','posts on the company page, as now'],['3 leaders','post once a week each'],['10 builders','post twice a month'],['1 + 1','one workflow and one number in every creator brief']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+$('theory').innerHTML=[['Small teams first','Viktor is built for teams under about 50 people, where the founder buys and uses it the same day'],
+['Paid from day one','Ads are the fastest way to test a message, so Viktor makes 400-500 new ones a month for every $100K on Meta'],
+['Let the product sell','$100 of free credits, no card, no sales call. The paywall comes right after the first finished task'],
+['Five users is the magic number','Past five active users in a team, fewer than 1 in 100 teams leave a month'],
+['Pay for the loop','Affiliates earn 10-15% of the revenue they bring, and 30% of paid spend sits behind creators\' own posts'],
+['Grow the free share','The goal is 35-45% of new teams from organic and word of mouth']].map(([a,b])=>`<div><span><b>${a}</b><span>${b}</span></span></div>`).join('');
+
+const EN=[['ei0','in','Way in','Paid ads','paid','Meta, Google and YouTube ads','Viktor\'s core channel, says its head of growth',0],
+['ei1','in','Way in','Creators and partners','partners','Paid creators, affiliates, Payhawk','30% of paid spend runs behind creators\' posts',51],
+['eb2','back','Comes back','Referrals','','Teams earn credits for referring a team. Affiliates bring 10-15% of new teams','↺ Feeds creators and partners',103],
+['ei3','in','Way in','Events and community','events','Fellowship in Warsaw, $10K review challenge, Couch Sessions','Each challenge ends in shared entries',154],
+['eb0','back','Comes back','Community posts','','Challenge entries and reviews on X and YouTube','↺ Feeds content',206],
+['ei2','in','Way in','Content and inbound','content','156 comparison pages, blog, LinkedIn, YouTube','2,544 sign-ups from search and AI, Aug to Nov',257],
+['eb1','back','Comes back','Customer stories','','13 teams on the site, with real numbers','↺ Feeds content',309]];
+const LINKS=[['ei1','ei0'],['eb2','ei1'],['ei3','eb0'],['eb0','ei2'],['eb1','ei2']];
+const nodeHTML=([id,c,t,n,k,d,e])=>`<div class="en ${c}" id="${id}"${k?` data-sub="${k}" tabindex="0" role="link"`:''}><small>${t}</small><b>${n}</b><span>${d}</span><em>${e}</em></div>`;
+$('enodes').innerHTML=EN.filter(n=>n[1]==='in').map(nodeHTML).join('')+'<div class="core" id="ecorebox"><h4>The product</h4>'+[['84,000+','teams sign up, $100 free'],['','Viktor joins Slack or Teams'],['5 users','past this, under 1 in 100 teams leave a month'],['7,800','teams pay, about $57M a year']].map(([b,c])=>`<div class="cs">${b?`<b>${b}</b> `:''}${c}</div>`).join('')+'</div>'+EN.filter(n=>n[1]==='back').map(nodeHTML).join('');
+const drawEng=()=>{const E=$('eng'),I=$('engin'),S=$('engsvg');if(!E||!E.offsetParent)return;if(getComputedStyle(S).display==='none'){EN.forEach(n=>{const el=$(n[0]);el.style.left=el.style.top=''});const c0=$('ecorebox');c0.style.left=c0.style.top='';I.style.transform='';E.style.height='';return}
+const k=Math.min(1,E.clientWidth/1040);I.style.transform=`scale(${k})`;E.style.height=(700*k)+'px';
+const W=1040,H=670,cx=W/2,cy=H/2,rx=W/2-115,ry=H/2-58,pt=d=>{const a=d*Math.PI/180;return[cx+rx*Math.sin(a),cy-ry*Math.cos(a)]};
+const C=$('ecorebox');C.style.left=cx+'px';C.style.top=cy+'px';EN.forEach(n=>{const [x,y]=pt(n[7]),el=$(n[0]);el.style.left=x+'px';el.style.top=y+'px'});
+const edge=(id,tx,ty,pad=12)=>{const el=$(id),hw=el.offsetWidth/2+pad,hh=el.offsetHeight/2+pad,x=parseFloat(el.style.left),y=parseFloat(el.style.top),dx=tx-x,dy=ty-y,t=Math.min(hw/Math.abs(dx||1e-6),hh/Math.abs(dy||1e-6));return[x+dx*t,y+dy*t]};
+const cr=C.offsetWidth/2+20,P=[];
+const arcSeg=(d0,d1)=>{let s='';for(let d=d0;d<=d1;d+=2){const [x,y]=pt(d);s+=(s?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return s};
+const pad=d=>{const [x,y]=pt(d);return d};
+const ang=id=>EN.find(n=>n[0]===id)[7],inside=(d,el)=>{const [x,y]=pt(d),l=parseFloat(el.style.left),t=parseFloat(el.style.top);return Math.abs(x-l)<el.offsetWidth/2+14&&Math.abs(y-t)<el.offsetHeight/2+14};
+LINKS.forEach(([f,t])=>{let d0=ang(f),d1=ang(t);if(Math.abs(d1-d0)>180)d1+=d1<d0?360:-360;const st=d1>d0?1:-1,e0=$(f),e1=$(t);while(st*(d1-d0)>0&&inside(d0,e0))d0+=st;while(st*(d1-d0)>0&&inside(d1,e1))d1-=st;if(Math.abs(d1-d0)<4)return;let q='';for(let d=d0;st*(d1-d)>=0;d+=st*2){const [x,y]=pt(d);q+=(q?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}P.push(`<path class="fl${$(f).classList.contains('back')?' out':''}" marker-end="url(#ah${$(f).classList.contains('back')?2:''})" d="${q}"/>`)});
+EN.forEach(([id,c,,,,,,ang])=>{const [x,y]=pt(ang),dx=x-cx,dy=y-cy,L=Math.hypot(dx,dy),ex=cx+dx/L*cr,ey=cy+dy/L*cr,[nx,ny]=edge(id,cx,cy);P.push(c==='in'?`<path class="fl spk" marker-end="url(#ah)" d="M${nx} ${ny}L${ex} ${ey}"/>`:`<path class="fl spk out" marker-end="url(#ah2)" d="M${ex} ${ey}L${nx} ${ny}"/>`)});
+const P2=P.map(x=>{const m=x.match(/class="fl([^"]*)" marker-end="([^"]*)" d="([^"]*)"/);return m?`<path class="bs${m[1]}" marker-end="${m[2]}" d="${m[3]}"/><path class="fl${m[1]}" d="${m[3]}"/>`:x});
+S.innerHTML='<defs><marker id="ah" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1.5L9 6L2 10.5" fill="none" stroke="#6E47FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah2" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1.5L9 6L2 10.5" fill="none" stroke="#A792FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>'+`<ellipse class="ring" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`+P2.join('')};
+new ResizeObserver(drawEng).observe($('eng'));window.addEventListener('resize',drawEng);
+
+const INS=(id,rows)=>{$(id).innerHTML=rows.map(([a,b,c])=>`<div><b>${a}</b><strong>${b}</strong><span>${c}</span></div>`).join('')};
+INS('cins',[['#1 of 9','Most reactions per follower','17.6 per 10k followers, against 10.9 for Lindy, the closest in size'],['110 vs 28','Moments beat features','Funding, a partner and the Fellowship: median 110. Product updates: 28'],['160','Specific beats general','The creator post with one workflow and 20 hours saved did best of the creator posts'],['88 and 56','People make the best posts','The Fellowship video and the team\'s 18k pull requests post both feature the people behind Viktor']]);
+INS('pbook',[['Payback','Judge paid on payback, not cost alone','Viktor\'s numbers point to about 3 months on revenue. The book\'s rule: a customer should be worth about three times its cost'],['80 / 20','Most budget on what works, a slice on tests','400-500 new ads a month is the test slice working at scale'],['Capture first','Catch people already looking, then create new interest','Search and 156 comparison pages capture. Meta and YouTube create'],['Fresh creative','Every channel wears out','Clickthroughs fall as people see the same ads. A steady flow of new ads keeps them fresh'],['Ask buyers','Self-reported attribution','Asking how a team heard about Viktor shows what ad dashboards miss']]);
+$('evk').innerHTML=[['4 weeks','in Warsaw, 1 to 26 February 2027'],['6 tracks','Partnerships, Security, Builder, Creative, Content, Growth'],['USD 5,000','for each fellow, plus travel and a stay'],['88','reactions on the announcement, with 13 comments'],['$10K','review challenge on X and YouTube']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+$('fweeks').innerHTML=[['Week 1','Join your team','1 to 5 February'],['Week 2','Own a piece of the work','8 to 12 February'],['Week 3','Go deeper','15 to 19 February'],['Week 4','Finish strong','22 to 26 February']].map(([h,b,p])=>`<div><h4>${h}</h4><b style="font-size:19px">${b}</b><p>${p}</p></div>`).join('');
+$('ftracks').innerHTML=[['Partnerships','Real deals with companies, communities and influencers'],['Security','Agent and app security'],['Builder','A four-week project of your own'],['Creative','Design, video, art direction'],['Content','Posts and videos for Viktor\'s channels'],['Growth','Marketing, product and data']].map(([a,b])=>`<div class="s1"><b>${a}</b>${b}</div>`).join('');
+INS('ebook',[['Still working','Events keep working','Some channels wear out. The book names email and events as ones that keep going'],['Give first','Give before you get','The Fellowship pays fellows and gives them real work before asking anything back'],['6+ hours','Community needs steady care','About six hours a week, and members who talk to each other, not only to the brand'],['Credit them','Credit members','Name the people who take part, in posts and on the site']]);
+const VIEWS=['overview','engine','market','sources'];
+const ALIAS={now:'run',stage:'run',rivals:'market',plan:'run',strategy:'run'};
+const parentOf=k=>{const el=document.getElementById('s-'+k);return el?el.closest('.view').id.slice(2):null};
+const sub=k=>{const v=document.getElementById('s-'+k).closest('.view');v.querySelectorAll('.sp').forEach(x=>x.classList.toggle('on',x.id==='s-'+k));v.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k))};
+const show=v=>{document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))};
+const go=k=>{k=ALIAS[k]||k;const p=parentOf(k);if(p){show(p);sub(k)}else if(VIEWS.includes(k))show(k);else return;history.replaceState(null,'','#'+k)};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.jump);scrollTo(0,0)}));
+document.querySelectorAll('[data-sub]').forEach(a=>{const f=()=>{go(a.dataset.sub)};a.addEventListener('click',f);a.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+$('offer').innerHTML=[['In the channel','an AI employee that joins Slack and Teams and does the work there'],['$100','of free credits to start, then usage pricing from $50 to $50,000 a month'],['9,800+','tools it connects to'],['80,000+','teams, by Viktor\'s own count'],['~30,000','tools its customers have built with it'],['Code, Jobs, Spaces','the newest products, beyond the core assistant'],['13','customer stories on the site'],['156','comparison pages, one per alternative']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const route=()=>{const k=location.hash.slice(1);if(k)go(k)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
