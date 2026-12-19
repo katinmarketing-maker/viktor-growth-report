@@ -4,62 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growth reports</title>
-<meta name="claude:search" content="Growthfile by Kat: a minimal page with two simple paper folders stacked one on another on a grainy sky-to-green gradient, one per growth report, Viktor and Clay. Click a folder and the full report opens with a button back. Like a desktop of file folders.">
+<meta name="claude:search" content="Growth reports by Kat: a stack of kraft file folders with staggered labelled tabs, Viktor and Clay, behind a green front folder in big bold type, on pale sage. Click a tab to open the full report. Like a filing-cabinet folder stack.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light;--ink:#1F4A2C;--cream:#EFE9D9;--kraft:#D3C9A6;--mute:#6B7568}
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--ink:#151a12;--sage:#E4EADB;--kraft:#E3C48F;--kraft2:#D9B77E;--green:#8DB86A;--tabg:#7FAE5E;--mute:#3c4636}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#5FA3CE 0%,#4E9A86 40%,#4E8F4F 72%,#3F7A35 100%) fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.25;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.stage{min-height:100vh;display:grid;place-content:center;gap:clamp(48px,8vh,88px);padding:48px 20px;text-align:center}
-h1{margin:0;font:italic 500 clamp(44px,8vw,84px)/1 "Playfair Display",Georgia,serif;color:var(--cream);text-shadow:0 2px 24px rgba(10,40,20,.25)}
-h1 svg{width:.38em;height:auto;fill:var(--cream);display:block;margin:0 auto .3em}
-.shelf{display:flex;gap:clamp(28px,7vw,96px);justify-content:center;flex-wrap:wrap}
-.card{all:unset;cursor:pointer;display:grid;gap:18px;justify-items:center}
-.f{position:relative;width:clamp(140px,26vw,250px);aspect-ratio:5/4;perspective:700px;filter:drop-shadow(0 24px 28px rgba(10,40,20,.35))}
-.bk{position:absolute;inset:12% 0 0;background:var(--kraft);border-radius:4px 14px 14px 14px}
-.bk::before{content:"";position:absolute;left:0;top:-14%;width:42%;height:15%;background:var(--kraft);border-radius:10px 12px 0 0}
-.pp{position:absolute;left:8%;right:8%;top:8%;height:60%;background:var(--c);border-radius:8px;transition:transform .3s ease;padding:12px 14px;text-align:start;color:#fff;font:600 clamp(10px,1vw,12px) Inter;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
-.pp i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.45);margin-top:8px;width:70%}
-.pp i+i{width:50%}
-.fr{position:absolute;inset:32% 0 0;background:linear-gradient(#F3EEE1,#E7E0CC);border-radius:12px 12px 14px 14px;transform-origin:50% 100%;transition:transform .3s ease;display:grid;place-items:center}
-.fr svg{width:22px;fill:var(--ink);opacity:.85}
-.card b{font:italic 500 30px/1 "Playfair Display",Georgia,serif;color:var(--cream)}
-.card:hover .fr,.card:focus-visible .fr{transform:rotateX(-28deg)}
-.card:hover .pp,.card:focus-visible .pp{transform:translateY(-22%)}
-.card:focus-visible{outline:2px solid var(--cream);outline-offset:10px;border-radius:14px}
-.viktor{--c:#6E47FF}.clay{--c:#E07A3F}
+body{margin:0;min-height:100vh;background:var(--sage);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.stage{min-height:100vh;display:grid;place-items:center;padding:40px 16px}
+.stack{position:relative;width:min(400px,100%);padding-top:var(--top)}
+.fold{all:unset;cursor:pointer;display:block;position:absolute;left:0;right:0;height:240px;background:linear-gradient(var(--kraft),var(--kraft2));border-radius:6px 6px 10px 10px;box-shadow:0 -2px 6px rgba(80,50,10,.12);transition:transform .2s ease}
+.fold::before{content:"";position:absolute;left:4%;right:4%;top:14px;height:10px;background:#fff;border-radius:2px;opacity:.95}
+.tab{position:absolute;top:-30px;height:32px;padding:0 22px;display:flex;align-items:center;background:var(--kraft);border-radius:10px 10px 0 0;font:600 14px "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.tab i{display:inline-block;width:18px;height:10px;border-radius:6px 6px 0 0;background:var(--tabg);margin-right:8px;transform:translateY(-2px)}
+.fold:hover,.fold:focus-visible{transform:translateY(-14px)}
+.fold:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.front{position:relative;z-index:9;margin-top:0;background:var(--green);border-radius:8px 8px 14px 14px;padding:66px 26px 26px;box-shadow:0 -4px 10px rgba(30,50,10,.15),0 24px 40px rgba(30,50,10,.18)}
+.front .tab{background:var(--green);left:12%;top:-30px}
+.front h1{margin:0;font:800 clamp(44px,12vw,60px)/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.front p{margin:26px 0 0;font-size:13px;line-height:1.3;display:flex;gap:10px;align-items:flex-end}
+.front p span{flex:1;border-bottom:1.5px solid var(--ink);transform:translateY(-3px)}
 .view{display:none;max-width:1240px;margin:0 auto;padding:20px 16px 48px}
 .view.on{display:block}
-.vbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;background:var(--cream);border-radius:16px;padding:10px 12px}
-.btn{all:unset;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:600}
-.btn:focus-visible{outline:3px solid var(--c);outline-offset:3px}
-.vbar h2{margin:0;font:italic 500 26px "Playfair Display",Georgia,serif}
+.vbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.btn{all:unset;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:99px;background:var(--ink);color:var(--sage);font-weight:600}
+.btn:focus-visible{outline:3px solid var(--tabg);outline-offset:3px}
+.vbar h2{margin:0;font:800 26px "Inter Tight",Inter,sans-serif}
 .vbar a{color:var(--mute);font-size:14px;margin-left:auto}
 .hide{display:none}
-@media(prefers-reduced-motion:reduce){.fr,.pp{transition:none}}
-/* stack */
-.stage{gap:40px}
-h1{font-size:clamp(36px,5vw,52px)}
-h1 svg{display:none}
-.shelf{flex-direction:column;align-items:center;gap:0}
-.card{gap:0;justify-items:stretch}
-.card+.card{margin-top:-18px}
-.f{width:min(340px,80vw);aspect-ratio:auto;height:120px;perspective:none;filter:drop-shadow(0 14px 18px rgba(10,40,20,.3))}
-.bk{inset:16px 0 0;border-radius:4px 14px 14px 14px}
-.bk::before{top:-14px;height:16px;width:36%}
-.pp,.fr svg{display:none}
-.fr{inset:30px 0 0;transform:none!important;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-top:4px solid var(--c)}
-.fr::after{content:"→";font:500 22px Inter;color:var(--c);position:absolute;right:22px;top:50%;transform:translateY(-50%)}
-.card b{position:absolute;left:22px;top:58px;color:var(--ink);font-size:28px}
-.card{position:relative}
-.card:hover .f,.card:focus-visible .f{transform:translateY(-6px)}
-.f{transition:transform .2s ease}
-.clay{--c:#2F8A4E}
+@media(prefers-reduced-motion:reduce){.fold{transition:none}}
 </style>
 </head>
 <body>
-<div class="stage" id="stage"><h1><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l6 30 22-21-12 28 30-4-27 15 27 15-30-4 12 28-22-21-6 30-6-30-22 21 12-28-30 4 27-15L4 35l30 4-12-28 22 21z"/></svg>Growthfile</h1><div class="shelf" id="cards"></div></div>
+<div class="stage" id="stage"><div class="stack" id="stack"><div id="cards"></div><div class="front"><span class="tab"><i></i>Kat</span><h1>Growth<br>reports</h1><p>What's inside<span></span></p></div></div></div>
 <script>
 {
 const R=[
@@ -68,7 +44,8 @@ const R=[
 ];
 const W=['ONE','TWO','THREE','FOUR','FIVE','SIX'];
 const $=id=>document.getElementById(id);
-$('cards').innerHTML=R.map(r=>`<a class="card ${r.id}" href="${r.link}" aria-label="Open the ${r.name} growth report"><span class="f"><span class="bk"></span><span class="pp">GROWTH REPORT<i></i><i></i></span><span class="fr"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M50 2l6 30 22-21-12 28 30-4-27 15 27 15-30-4 12 28-22-21-6 30-6-30-22 21 12-28-30 4 27-15L4 35l30 4-12-28 22 21z\"/></svg></span></span><b>${r.name}</b></a>`).join('');
+const GAP=62,N=R.length;$('stack').style.setProperty('--top',(N*GAP+10)+'px');
+$('cards').innerHTML=R.map((r,i)=>`<a class="fold" href="${r.link}" aria-label="Open the ${r.name} growth report" style="top:${(i)*GAP+30}px"><span class="tab" style="${i%2?'left:8%':'right:8%'}"><i></i>${r.name}</span></a>`).join('');
 }
 </script>
 </body>
