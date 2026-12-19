@@ -4,63 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growth reports</title>
-<meta name="claude:search" content="Growthfile by Kat: a big cream file folder on a grainy sky-to-green gradient, with index cards sticking out of the top, one per growth report, Viktor and Clay. Click a card to open the full report. Like a paper file folder of case studies.">
+<meta name="claude:search" content="Growthfile by Kat: a minimal page of simple paper folders on off-white, one per growth report, Viktor and Clay. Click a folder to open the full report. Like a desktop of file folders.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--ink:#1F4A2C;--cream:#EDE7D6;--kraft:#D3C9A6;--mute:#5E6A5E}
+<style>:root{color-scheme:light;--ink:#1F4A2C;--cream:#EDE7D6;--kraft:#D8CEAE;--mute:#6B7568}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#5FA3CE 0%,#4E9A86 38%,#4E8F4F 70%,#3F7A35 100%) fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.stage{display:grid;place-items:center;min-height:100vh;padding:40px 16px 40px}
-.file{position:relative;width:min(1120px,100%);padding-top:52px}
-.file>.tab{position:absolute;left:4%;top:12px;height:52px;padding:10px 34px 0;background:var(--kraft);border-radius:14px 22px 0 0;font:600 14px Inter;letter-spacing:.06em;color:var(--ink)}
-.backp{background:var(--kraft);border-radius:22px 22px 0 0;padding:28px 3% 0;display:flex;gap:2%;align-items:flex-end;box-shadow:0 30px 60px rgba(10,40,20,.25)}
-.card{all:unset;cursor:pointer;flex:1;max-width:280px;height:190px;margin-bottom:-60px;background:linear-gradient(#FBF9F3,#F1EEE5);border-radius:12px 12px 0 0;padding:20px 18px;position:relative;transition:transform .25s ease;box-shadow:0 2px 6px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:6px}
-.card::before{content:"";position:absolute;left:14px;right:14px;top:0;height:6px;border-radius:0 0 6px 6px;background:var(--c)}
-.card small{font:600 13px Inter;letter-spacing:.08em;color:var(--c)}
-.card b{font:italic 500 clamp(24px,3vw,32px)/1.05 "Playfair Display",Georgia,serif;color:var(--ink)}
-.card span{font-size:13px;color:var(--mute)}
-.card:hover,.card:focus-visible{transform:translateY(-16px)}
-.card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.card:nth-child(2){margin-top:10px}
+body{margin:0;min-height:100vh;background:#F6F3EA;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.stage{min-height:100vh;display:grid;place-content:center;gap:72px;padding:48px 20px;text-align:center}
+h1{margin:0;font:italic 500 clamp(36px,6vw,56px)/1 "Playfair Display",Georgia,serif}
+.shelf{display:flex;gap:clamp(24px,6vw,72px);justify-content:center;flex-wrap:wrap}
+.card{all:unset;cursor:pointer;display:grid;gap:14px;justify-items:center}
+.f{position:relative;width:clamp(150px,24vw,220px);aspect-ratio:5/4;background:var(--kraft);border-radius:4px 12px 12px 12px;transition:transform .2s ease}
+.f::before{content:"";position:absolute;left:0;top:-11%;width:40%;height:12%;background:var(--kraft);border-radius:8px 8px 0 0}
+.f::after{content:"";position:absolute;inset:16% 0 0;background:var(--cream);border-radius:10px;border-top:4px solid var(--c)}
+.card b{font:italic 500 26px/1 "Playfair Display",Georgia,serif}
+.card:hover .f,.card:focus-visible .f{transform:translateY(-6px)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:8px;border-radius:12px}
 .viktor{--c:#6E47FF}.clay{--c:#2F8A4E}
-.cover{position:relative;z-index:2;background:linear-gradient(#EFE9D9,#E6DFCB);border-radius:22px;aspect-ratio:2/1;display:grid;place-items:center;text-align:center;box-shadow:0 -6px 18px rgba(0,0,0,.08),0 40px 70px rgba(10,40,20,.3);transform:rotate(-.4deg)}
-.cover svg{width:clamp(36px,5vw,60px);height:auto;fill:var(--ink);display:block;margin:0 auto 18px}
-.cover h1{margin:0;font:italic 500 clamp(52px,11vw,150px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
-.cover p{margin:14px 0 0;font:600 clamp(13px,1.5vw,18px) Inter;letter-spacing:.12em;color:var(--mute)}
-.corner{position:absolute;font:600 13px Inter;letter-spacing:.08em;color:var(--mute)}
-.tr{top:22px;right:28px}.bl{bottom:22px;left:28px}.br{bottom:22px;right:28px}
-.view{display:none;max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+.view{display:none;max-width:1240px;margin:0 auto;padding:20px 16px 48px}
 .view.on{display:block}
-.vbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;background:var(--cream);border-radius:16px;padding:10px 12px}
+.vbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .btn{all:unset;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:600}
 .btn:focus-visible{outline:3px solid var(--c);outline-offset:3px}
-.vbar h2{margin:0;font:italic 500 28px "Playfair Display",Georgia,serif}
+.vbar h2{margin:0;font:italic 500 26px "Playfair Display",Georgia,serif}
 .vbar a{color:var(--mute);font-size:14px;margin-left:auto}
-.emb a{color:#fff}
 .hide{display:none}
-@media(max-width:640px){.cover{aspect-ratio:16/10}.backp{padding-top:18px}.card{height:150px;padding:16px 12px;margin-bottom:-50px}.card span{display:none}.corner{font-size:11px}.tr{top:14px;right:16px}.bl{bottom:14px;left:16px}.br{bottom:14px;right:16px}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.f{transition:none}}
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
-<div class="file">
-<div class="tab">FILE</div>
-<div class="backp" id="cards"></div>
-<div class="cover">
-<span class="corner tr">2026</span>
-<div>
-<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l6 30 22-21-12 28 30-4-27 15 27 15-30-4 12 28-22-21-6 30-6-30-22 21 12-28-30 4 27-15L4 35l30 4-12-28 22 21z"/></svg>
-<h1>Growthfile</h1>
-<p>BY KAT</p>
-</div>
-<span class="corner bl" id="count"></span>
-<span class="corner br">DEC</span>
-</div>
-</div>
-</div>
+<div class="stage" id="stage"><h1>Growthfile</h1><div class="shelf" id="cards"></div></div>
 <script>
 {
 const R=[
@@ -69,8 +42,7 @@ const R=[
 ];
 const W=['ONE','TWO','THREE','FOUR','FIVE','SIX'];
 const $=id=>document.getElementById(id);
-$('count').textContent=(W[R.length-1]||R.length)+' FILES INSIDE';
-$('cards').innerHTML=R.map((r,i)=>`<a class="card ${r.id}" href="${r.link}" aria-label="Open the ${r.name} growth report"><small>0${i+1}</small><b>${r.name}</b><span>${r.line}</span></a>`).join('');
+$('cards').innerHTML=R.map(r=>`<a class="card ${r.id}" href="${r.link}" aria-label="Open the ${r.name} growth report"><span class="f"></span><b>${r.name}</b></a>`).join('');
 }
 </script>
 </body>
