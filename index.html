@@ -206,8 +206,8 @@ td b.a{font-weight:600}
 .eng{position:relative;margin-top:6px;height:700px}
 .engin{position:relative;width:1040px;height:700px;transform-origin:0 0}
 .engin>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-.eng .ring{fill:none;stroke:#ECE6FF;stroke-width:4;stroke-dasharray:1 12;stroke-linecap:round}
-.eng .bs{fill:none;stroke:#E2D9FF;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.eng .bs.out{stroke:#EEE9FF}
+.eng .ring{fill:none;stroke:light-dark(#ECE6FF,#4A4466);stroke-width:4;stroke-dasharray:1 12;stroke-linecap:round}
+.eng .bs{fill:none;stroke:light-dark(#E2D9FF,#3B3070);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.eng .bs.out{stroke:light-dark(#EEE9FF,#2F2A52)}
 .eng .fl{fill:none;stroke:var(--red2);stroke-width:5;stroke-dasharray:0 15;stroke-linecap:round;animation:flw 1s linear infinite}
 .eng .fl.out{stroke:#A792FF}
 @keyframes flw{to{stroke-dashoffset:-15}}
@@ -215,7 +215,7 @@ td b.a{font-weight:600}
 .eng .en,.eng .core{position:absolute;transform:translate(-50%,-50%);z-index:1}
 .en{width:210px;padding:11px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(21,0,121,.06)}
 .en small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--red2);margin-bottom:3px}
-.en.back small{color:#8A7BC8}.en.back{background:#FAF8FF}
+.en.back small{color:#8A7BC8}.en.back{background:light-dark(#FAF8FF,#211D30)}
 .en b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}.en span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .en em{display:block;margin-top:5px;font-style:normal;font-size:12px;font-weight:600;color:var(--red2)}
 .en[data-sub]{cursor:pointer}.en[data-sub]:hover{outline:2px solid var(--red2)}
@@ -297,7 +297,7 @@ td b.a{font-weight:600}
 </div>
 </article></section>
 <section class="view" id="v-engine"><div aria-label="Growth engine" class="seg" role="tablist"><button aria-selected="true" data-s="run" role="tab">How it grows</button><button aria-selected="false" data-s="paid" role="tab">Paid ads</button><button aria-selected="false" data-s="content" role="tab">Content</button><button aria-selected="false" data-s="partners" role="tab">Creators and partners</button><button aria-selected="false" data-s="events" role="tab">Events and community</button></div><div class="sp on" id="s-run"><article class="card"><div class="ch"><h3>Viktor's growth engine</h3><span class="sub">The product in the middle. Ways in feed it, and what comes back feeds the ways in</span></div>
-<div class="eng" id="eng" role="img" aria-label="Viktor's growth engine: four ways in around the circle feed the product in the middle; referrals, community posts and customer stories come back and feed the ways in"><div class="engin" id="engin"><svg aria-hidden="true" id="engsvg"></svg><div id="enodes" style="display:contents"></div><div class="eloop"><b>The engine turns:</b> what comes back feeds the ways in. Arrows show sourced links only</div></div></div>
+<div class="eng" id="eng" role="img" aria-label="Viktor's growth engine: four ways in around the circle feed the product in the middle; referrals, community posts and customer stories come back and feed the ways in"><div class="engin" id="engin"><svg aria-hidden="true" id="engsvg"></svg><div id="enodes" style="display:contents"></div><div class="eloop"><b>Our map, built from public facts.</b> Each part has a source; the grouping is our read</div></div></div>
 <details class="how"><summary>Inbound, outbound, paid: what each word means</summary><p><b>Inbound</b>: people find Viktor on their own, through search, comparison pages, LinkedIn, YouTube or a friend. <b>Outbound</b>: Viktor reaches out first, through sales. <b>Paid</b>: Viktor buys attention with ads. Paid often counts as inbound, because the buyer still chooses to click, so we show it on its own as Viktor's biggest part. Every part leads to the same place in the middle: the product, where a team signs up and starts on its own. The size of each flow is not public, so the map shows how the parts connect, not how big each one is.</p></details></article>
 <article class="card"><div class="ch"><h3>Matt Swulinski's growth theory</h3><span class="sub">Viktor's head of growth, on 20VC and Startup Discovery, 2026</span></div><div class="steps two" id="theory"></div></article>
 <article class="card">
@@ -652,7 +652,7 @@ $('theory').innerHTML=[['Small teams first','Viktor is built for teams under abo
 const EN=[['ei0','in','Way in','Paid ads','paid','Meta, Google and YouTube ads','Viktor\'s core channel, says its head of growth',0],
 ['ei1','in','Way in','Creators and partners','partners','Paid creators, affiliates, Payhawk','30% of paid spend runs behind creators\' posts',51],
 ['eb2','back','Comes back','Referrals','','Teams earn credits for referring a team. Affiliates bring 10-15% of new teams','↺ Feeds creators and partners',103],
-['ei3','in','Way in','Events and community','events','Fellowship in Warsaw, $10K review challenge, Couch Sessions','Each challenge ends in shared entries',154],
+['ei3','in','Way in','Events and community','events','Fellowship in Warsaw, $10K review challenge, Couch Sessions. They bring attention more than customers','The $10K review challenge asks for posts on X and YouTube',154],
 ['eb0','back','Comes back','Community posts','','Challenge entries and reviews on X and YouTube','↺ Feeds content',206],
 ['ei2','in','Way in','Content and inbound','content','156 comparison pages, blog, LinkedIn, YouTube','2,544 sign-ups from search and AI, Aug to Nov',257],
 ['eb1','back','Comes back','Customer stories','','13 teams on the site, with real numbers','↺ Feeds content',309]];
