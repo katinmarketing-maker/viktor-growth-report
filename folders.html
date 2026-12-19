@@ -4,67 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growth reports</title>
-<meta name="claude:search" content="A shelf of growth reports by Kat, shown as two colourful folders: a purple folder for Viktor and a green folder for Clay. Click a folder to open the full report. Like a desktop of case-study folders.">
+<meta name="claude:search" content="Growthfile by Kat: a big cream file folder on a grainy sky-to-green gradient, with index cards sticking out of the top, one per growth report, Viktor and Clay. Click a card to open the full report. Like a paper file folder of case studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0e14);--ink:light-dark(#0b0b10,#f2f1f7);--mute:light-dark(#5d5b68,#a9a6b8);--line:light-dark(#e7e5ee,#2a2836);--band:light-dark(#f4f2fb,#17151f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--ink:#1F4A2C;--cream:#EDE7D6;--kraft:#D3C9A6;--mute:#5E6A5E}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:var(--band);border-bottom:1px solid var(--line)}
-header .wrap{padding-block:44px 52px}
-h1{font-size:clamp(34px,6vw,52px)}
-.lede{color:var(--mute);margin:12px 0 0;max-width:60ch}
-.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;padding-block:48px 64px}
-.folder{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:5/4;perspective:900px;border-radius:18px}
-.folder:focus-visible{outline:3px solid var(--c);outline-offset:6px}
-.back{position:absolute;inset:14% 0 0;background:var(--c2);border-radius:4px 18px 18px 18px}
-.back::before{content:"";position:absolute;left:0;top:-12%;width:42%;height:14%;background:var(--c2);border-radius:14px 14px 0 0}
-.paper{position:absolute;left:7%;right:7%;top:6%;bottom:10%;background:#fff;color:#0b0b10;border-radius:10px;padding:18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.08);transition:transform .35s ease;display:flex;flex-direction:column;gap:6px}
-.paper small{color:#6b6878;font-size:13px}
-.paper b{font:700 20px/1.1 "Space Grotesk",sans-serif}
-.paper i{display:block;height:8px;border-radius:4px;background:#ecebf2;margin-top:6px}
-.paper i:nth-of-type(2){width:80%}.paper i:nth-of-type(3){width:62%}
-.front{position:absolute;inset:34% 0 0;background:var(--c);border-radius:14px 14px 18px 18px;transform-origin:bottom center;transition:transform .35s ease;padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
-.front h2{font-size:clamp(30px,4vw,40px)}
-.front span{opacity:.9;font-size:15px;margin-top:6px}
-.front em{font-style:normal;position:absolute;top:18px;right:20px;font-size:13px;font-weight:600;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
-.folder:hover .front,.folder:focus-visible .front{transform:rotateX(-24deg)}
-.folder:hover .paper,.folder:focus-visible .paper{transform:translateY(-10px)}
-.viktor{--c:#6E47FF;--c2:#3B22B8}
-.clay{--c:#2F8A4E;--c2:#E07A3F}
-.view{display:none;padding-block:24px 48px}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#5FA3CE 0%,#4E9A86 38%,#4E8F4F 70%,#3F7A35 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{display:grid;place-items:center;min-height:100vh;padding:40px 16px 40px}
+.file{position:relative;width:min(1120px,100%);padding-top:52px}
+.file>.tab{position:absolute;left:4%;top:12px;height:52px;padding:10px 34px 0;background:var(--kraft);border-radius:14px 22px 0 0;font:600 14px Inter;letter-spacing:.06em;color:var(--ink)}
+.backp{background:var(--kraft);border-radius:22px 22px 0 0;padding:28px 3% 0;display:flex;gap:2%;align-items:flex-end;box-shadow:0 30px 60px rgba(10,40,20,.25)}
+.card{all:unset;cursor:pointer;flex:1;max-width:280px;height:190px;margin-bottom:-60px;background:linear-gradient(#FBF9F3,#F1EEE5);border-radius:12px 12px 0 0;padding:20px 18px;position:relative;transition:transform .25s ease;box-shadow:0 2px 6px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:6px}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:0;height:6px;border-radius:0 0 6px 6px;background:var(--c)}
+.card small{font:600 13px Inter;letter-spacing:.08em;color:var(--c)}
+.card b{font:italic 500 clamp(24px,3vw,32px)/1.05 "Playfair Display",Georgia,serif;color:var(--ink)}
+.card span{font-size:13px;color:var(--mute)}
+.card:hover,.card:focus-visible{transform:translateY(-16px)}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.card:nth-child(2){margin-top:10px}
+.viktor{--c:#6E47FF}.clay{--c:#2F8A4E}
+.cover{position:relative;z-index:2;background:linear-gradient(#EFE9D9,#E6DFCB);border-radius:22px;aspect-ratio:2/1;display:grid;place-items:center;text-align:center;box-shadow:0 -6px 18px rgba(0,0,0,.08),0 40px 70px rgba(10,40,20,.3);transform:rotate(-.4deg)}
+.cover svg{width:clamp(36px,5vw,60px);height:auto;fill:var(--ink);display:block;margin:0 auto 18px}
+.cover h1{margin:0;font:italic 500 clamp(52px,11vw,150px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+.cover p{margin:14px 0 0;font:600 clamp(13px,1.5vw,18px) Inter;letter-spacing:.12em;color:var(--mute)}
+.corner{position:absolute;font:600 13px Inter;letter-spacing:.08em;color:var(--mute)}
+.tr{top:22px;right:28px}.bl{bottom:22px;left:28px}.br{bottom:22px;right:28px}
+.view{display:none;max-width:1240px;margin:0 auto;padding:24px 16px 48px}
 .view.on{display:block}
-.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.btn{all:unset;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:99px;background:var(--c);color:#fff;font-weight:600}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.bar h2{font-size:26px}
-.bar a{color:var(--mute);font-size:14px;margin-left:auto}
-.emb{display:block}
-.emb a{color:var(--c)}
-.shelf.hide{display:none}
-@media (prefers-reduced-motion:reduce){.front,.paper{transition:none}}
+.vbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;background:var(--cream);border-radius:16px;padding:10px 12px}
+.btn{all:unset;cursor:pointer;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:600}
+.btn:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.vbar h2{margin:0;font:italic 500 28px "Playfair Display",Georgia,serif}
+.vbar a{color:var(--mute);font-size:14px;margin-left:auto}
+.emb a{color:#fff}
+.hide{display:none}
+@media(max-width:640px){.cover{aspect-ratio:16/10}.backp{padding-top:18px}.card{height:150px;padding:16px 12px;margin-bottom:-50px}.card span{display:none}.corner{font-size:11px}.tr{top:14px;right:16px}.bl{bottom:14px;left:16px}.br{bottom:14px;right:16px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>Growth reports</h1>
-<p class="lede">Case studies of fast-growing companies, by Kat. Open a folder to read the report.</p>
-</div></header>
-<main class="wrap">
-<div class="shelf" id="shelf"></div>
-</main>
+<div class="stage" id="stage">
+<div class="file">
+<div class="tab">FILE</div>
+<div class="backp" id="cards"></div>
+<div class="cover">
+<span class="corner tr">2026</span>
+<div>
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l6 30 22-21-12 28 30-4-27 15 27 15-30-4 12 28-22-21-6 30-6-30-22 21 12-28-30 4 27-15L4 35l30 4-12-28 22 21z"/></svg>
+<h1>Growthfile</h1>
+<p>BY KAT</p>
+</div>
+<span class="corner bl" id="count"></span>
+<span class="corner br">DEC</span>
+</div>
+</div>
+</div>
 <script>
 {
 const R=[
- {id:'viktor',name:'Viktor',line:'The AI employee in Slack and Teams',tag:'$2B in ten months',kind:'Growth report · December 2026',link:'https://htmlpreview.github.io/?https://github.com/katinmarketing-maker/viktor-growth-report/blob/main/index.html'},
- {id:'clay',name:'Clay',line:'Built a job, a community and a way of pricing, then grew on all three',tag:'GTM engineering',kind:'Growth report · December 2026',link:'https://htmlpreview.github.io/?https://github.com/katinmarketing-maker/viktor-growth-report/blob/main/clay.html'}
+ {id:'viktor',name:'Viktor',line:'The AI employee in Slack and Teams',link:'https://htmlpreview.github.io/?https://github.com/katinmarketing-maker/viktor-growth-report/blob/main/index.html'},
+ {id:'clay',name:'Clay',line:'A job, a community and a way of pricing',link:'https://htmlpreview.github.io/?https://github.com/katinmarketing-maker/viktor-growth-report/blob/main/clay.html'}
 ];
+const W=['ONE','TWO','THREE','FOUR','FIVE','SIX'];
 const $=id=>document.getElementById(id);
-$('shelf').innerHTML=R.map(r=>`<a class="folder ${r.id}" href="${r.link}" aria-label="Open the ${r.name} growth report"><div class="back"></div><div class="paper"><small>${r.kind}</small><b>${r.name}</b><i></i><i></i><i></i></div><div class="front"><em>${r.tag}</em><h2>${r.name}</h2><span>${r.line}</span></div></a>`).join('');
+$('count').textContent=(W[R.length-1]||R.length)+' FILES INSIDE';
+$('cards').innerHTML=R.map((r,i)=>`<a class="card ${r.id}" href="${r.link}" aria-label="Open the ${r.name} growth report"><small>0${i+1}</small><b>${r.name}</b><span>${r.line}</span></a>`).join('');
 }
 </script>
 </body>
