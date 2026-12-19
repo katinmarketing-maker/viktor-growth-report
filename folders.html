@@ -45,7 +45,7 @@ const R=[
 const W=['ONE','TWO','THREE','FOUR','FIVE','SIX'];
 const $=id=>document.getElementById(id);
 const GAP=62,N=R.length;$('stack').style.setProperty('--top',(N*GAP+10)+'px');
-$('cards').innerHTML=R.map((r,i)=>`<a class="fold" href="${r.link}" aria-label="Open the ${r.name} growth report" style="top:${(i)*GAP+30}px"><span class="tab" style="${i%2?'left:8%':'right:8%'}"><i></i>${r.name}</span></a>`).join('');
+$('cards').innerHTML=R.map((r,i)=>`<a class="fold" href="${r.link}" aria-label="Open the ${r.name} growth report" style="top:${(i)*GAP+30}px"><span class="tab" style="${i%2?'left:50%;transform:translateX(-50%)':'right:8%'}"><i></i>${r.name}</span></a>`).join('');
 }
 </script>
 </body>
