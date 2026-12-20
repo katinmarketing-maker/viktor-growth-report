@@ -843,9 +843,9 @@ $('srcs').innerHTML=[['LinkedIn company pages','Clay, Apollo.io, ZoomInfo and Un
 
 const nav=document.querySelector('.nav'),hero=document.querySelector('.hero');
 const setNH=()=>document.documentElement.style.setProperty('--navh','0px');setNH();addEventListener('resize',setNH);
-const toTop=()=>{const y=nav.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)};
+const toTop=()=>{try{const y=nav.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo(0,y)}catch(e){}};
 const show=v=>{document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))};
-const go=v=>{history.replaceState(null,'','#'+v);show(v)};
+const go=v=>{show(v);try{history.replaceState(null,'','#'+v)}catch(e){}};
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.v);toTop()}));
 document.querySelectorAll('[data-go]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go);toTop()});a.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(a.dataset.go);toTop()}})});
 const route=()=>{let k=location.hash.slice(1);if(k==='content'||k==='gtm')k='engine';if(['overview','engine','market','sources'].includes(k))show(k)};
