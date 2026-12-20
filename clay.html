@@ -421,6 +421,27 @@ svg.curve{max-width:820px;margin:0 auto}
 .map .dot.l{flex-direction:row-reverse;transform:translate(calc(-100% + 8px),-50%)}
 @media(max-width:600px){.map{aspect-ratio:.72}.map .q{padding:8px 9px}.map .q span{font-size:10px;line-height:1.2;display:block}.map .dot{font-size:11px}.map .dot i{width:calc(var(--s)*.7);height:calc(var(--s)*.7)}.xax{font-size:11px}}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.topbar .badge{margin:0}.back{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:99px;padding:10px 18px;font-size:clamp(14px,1.4vw,16px);font-weight:500;min-height:20px}.back:hover{background:rgba(255,255,255,.26)}.back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px}
+.vpan{background:var(--panel);border-radius:18px;padding:18px;display:grid;justify-items:center;align-content:start}
+.vpan h4{font-size:15px;font-weight:600;justify-self:start;margin-bottom:14px}
+.vrow,.vout{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.vp{background:#fff;border-radius:14px;padding:12px 10px;display:grid;justify-items:center;gap:4px;text-align:center;width:118px}
+.vp i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:15px}
+.vp b{font-size:13px;font-weight:600;line-height:1.2}.vp span{font-size:11.5px;color:var(--mute);line-height:1.25}
+.vp.n{background:var(--green);color:#fff;align-content:center}.vp.n b{font-size:28px;letter-spacing:-.03em}.vp.n span{color:#CFE6D7}
+.vbus{width:80%;height:2px;background:var(--green2);margin-top:12px;position:relative}
+.vbus::before,.vbus::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--green2)}.vbus::before{left:0}.vbus::after{right:0}
+.vstem{width:2px;height:22px;background:var(--green2)}
+.vli{background:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 1px 2px rgba(15,60,40,.06)}
+.vli span{background:#0A66C2;color:#fff;border-radius:4px;font-size:11px;font-weight:700;padding:1px 4px}
+.vbus+.vout{margin-top:12px}.vstem+.vout{margin-top:0}
+.vo{background:#fff;border-radius:14px;padding:14px 12px;display:grid;gap:4px;text-align:center;width:130px;align-content:center}
+.vo b{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1}.vo span{font-size:12px;color:var(--mute);line-height:1.25}
+.vo.d{background:var(--green);color:#fff}.vo.d span{color:#CFE6D7}
+.vo.l{background:var(--lime)}.vo.l span{color:#3C4A1A}
+.vcap{margin-top:14px;font-size:14px;font-weight:600;color:var(--green)}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.vp{width:calc(50% - 5px)}.vo{width:calc(50% - 5px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -556,6 +577,35 @@ document.addEventListener('click',function(e){
       <div class="ch"><h3>Most of Clay's reach comes from people, not the page</h3><span class="sub">Creators, staff and the community</span></div>
       <div class="reach"><div><div class="waf" id="waf" role="img" aria-label="300 creators on a 20% revenue share"></div><p class="sub"><b>300+ creators</b>, each dot one creator, on a 20% revenue share</p></div><div class="rs"><div><b>~80k</b><span>new followers across executives in a quarter</span></div><div><b>33</b><span>voices in one predictions post</span></div><div><b>$50K</b><span>Clay Cup prize, played on stage</span></div></div></div>
     </article>
+  <article class="card voices">
+    <div class="ch"><h3>From two founders to a whole team of voices</h3><span class="sub">How Clay shows up on LinkedIn</span></div>
+    <div class="vgrid">
+      <section class="vpan">
+        <h4>Founder-led</h4>
+        <div class="vrow"><div class="vp"><i style="background:var(--green)">KA</i><b>Kareem Amin</b><span>Co-founder and CEO</span></div><div class="vp"><i style="background:var(--green2)">VA</i><b>Varun Anand</b><span>Co-founder</span></div></div>
+        <div class="vbus"></div><div class="vstem"></div>
+        <div class="vli"><span>in</span>LinkedIn content</div>
+        <div class="vstem"></div>
+        <div class="vout"><div class="vo d"><b>2</b><span>voices speak for the company</span></div></div>
+        <p class="vcap">Every post runs through two people</p>
+      </section>
+      <section class="vpan">
+        <h4>People-led</h4>
+        <div class="vrow"><div class="vp"><i style="background:var(--green)">KA</i><b>Kareem Amin</b><span>Co-founder and CEO</span></div><div class="vp"><i style="background:var(--green2)">VA</i><b>Varun Anand</b><span>Co-founder</span></div><div class="vp"><i style="background:var(--clay)">BE</i><b>Bruno Estrella</b><span>Head of Marketing</span></div><div class="vp"><i style="background:var(--sky)">DG</i><b>Davide Grieco</b><span>Head of Growth</span></div><div class="vp n"><b>1,603</b><span>people list Clay on LinkedIn</span></div></div>
+        <div class="vbus"></div><div class="vstem"></div>
+        <div class="vli"><span>in</span>LinkedIn content</div>
+        <div class="vstem"></div><div class="vbus"></div>
+        <div class="vout">
+          <div class="vo d"><b>6M</b><span>organic impressions in one quarter</span></div>
+          <div class="vo d"><b>~80k</b><span>new followers across executives</span></div>
+          <div class="vo l"><b>2.3x</b><span>reactions when a post puts people first</span></div>
+          <div class="vo"><b>Pipeline</b><span>the growth team turns posts into leads</span></div>
+        </div>
+        <p class="vcap">Each person is another way in</p>
+      </section>
+    </div>
+    <p class="sub">Marketing builds and runs the executive programme; growth uses it for leads and pipeline (Clay blog, July 2026). 2.3x: Clay's people posts against its typical post, last 10 posts, 11 to 17 December.</p>
+  </article>
 
   <h2 class="sec" id="j6"><span>06</span>Product and pricing</h2>
   <div class="grid">
@@ -846,6 +896,7 @@ $('srcs').innerHTML=[['LinkedIn company pages','Clay, Apollo.io, ZoomInfo and Un
 ['GTME Data Report, Q3 2026','56% of 2,223 GTM engineer job ads name Clay, December 2025 to November 2026.'],
 ['ZoomInfo Q3 2026 results','$308.8M quarterly revenue, down 3%, net revenue retention of 88%, full-year guidance of $1.22B. Lavender purchase announced 10 December 2026.'],
 ['Market sizing and rivals','Mordor Intelligence (sales intelligence $4.42B in 2025 to $9.15B in 2031), SNS Insider (data enrichment $2.62B to $7.11B by 2035), Business Wire (Unify Series B), Sacra (Unify valuation), Agile Brand Guide (Persana seed). Starting prices from vendor comparison blogs, 2026.'],
+['Clay blog, July 2026','Behind the scenes of Clay\'s marketing and growth: Bruno Estrella leads marketing and runs the executive LinkedIn programme, Davide Grieco leads growth and uses it for leads and pipeline; about 6 million organic impressions and about 80,000 new executive followers in one quarter. clay.com/blog/behind-the-scenes-of-clays-marketing-and-growth'],
 ['Exit Five podcast #180','Bruno Estrella, Clay head of growth marketing, with Dave Gerhardt, 30 September 2024. Full transcript read 18 December 2026: exitfive.com/podcast/how-clay-is-scaling-top-of-funnel-creator-led-marketing-and-seo/'],
 ['Munawar Hashim podcast interview','Clay head of community, video podcast recorded in Berlin, 2026 (after the Series D). Transcript supplied by Kat; show name not given. Clay Clubs in about 90 cities, Clay Cup $50K, the $1M scholarship, how community is measured. Notes in research-podcast-munawar-hashim.md.'],
 ['Go-to-Market Strategist, Maja Voje','The Growth chapter: three jobs (channels, multitouch, loops), the Bullseye, seven channels, the Community Playbook and Canvas, five loop archetypes. Notes in Kat/knowledge/domains/gtm-by-maja.'],
